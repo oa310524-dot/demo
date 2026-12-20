@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Таунхаусы в коттеджном посёлке | демо-набросок</title>
+<meta name="description" content="Демо-набросок лендинга: продажа таунхаусов в коттеджном посёлке, планировки и цены «от», ипотека, заявка на просмотр.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#141a22;--mut:#5c6673;--line:#e1e5ea;--acc:#8a6a3b;--dark:#2a2420}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+.demo{background:var(--dark);color:#fff;font-size:13px;text-align:center;padding:8px 16px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+@media(max-width:560px){.wrap{padding:0 16px}}
+nav{position:sticky;top:0;z-index:5;background:rgba(246,247,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:12px}
+.logo{font-weight:800;font-size:19px;display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--acc);display:inline-block;flex:none}
+.navr{display:flex;gap:18px;align-items:center;font-size:15px}
+.navr a{text-decoration:none}
+@media(max-width:760px){.navr .hide{display:none}}
+.btn{display:inline-block;font:inherit;font-weight:700;font-size:16px;border-radius:12px;padding:14px 22px;text-decoration:none;border:0;cursor:pointer;text-align:center}
+.btn.main{background:var(--acc);color:#fff}
+.btn.sec{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.small{padding:9px 14px;font-size:14px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding-top:40px;padding-bottom:40px}
+.hero>*{min-width:0}
+@media(max-width:880px){.hero{grid-template-columns:1fr}}
+.city{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+h1{font-size:clamp(30px,5.2vw,52px);line-height:1.08;letter-spacing:-.02em;margin:16px 0 14px}
+h1 span{color:var(--acc)}
+.lead{font-size:18px;color:var(--mut);max-width:580px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:15px;color:var(--mut)}
+.facts b{color:var(--ink)}
+.ph{background:linear-gradient(150deg,#fff,#e9edf2);border:2px dashed #cfd6de;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:34px;color:#8a94a1;aspect-ratio:16/10}
+.ph span{font-size:13px;font-weight:600}
+.ph.tall{aspect-ratio:4/3}
+.ph.hero-ph{aspect-ratio:4/3;font-size:64px;border-radius:22px}
+.block{padding-top:56px;padding-bottom:8px}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.15;letter-spacing:-.01em}
+.sub{color:var(--mut);margin-top:8px;max-width:680px}
+.grid4,.grid3{display:grid;gap:16px;margin-top:24px}
+.grid4{grid-template-columns:repeat(4,1fr)}
+.grid3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:980px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.grid3{grid-template-columns:1fr}}
+@media(max-width:520px){.grid4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-size:19px;line-height:1.25}
+.card p{color:var(--mut);font-size:15px}
+.card .big{font-size:30px;font-weight:800;color:var(--acc)}
+.svc p{flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{font-size:13px;background:var(--bg);border-radius:8px;padding:3px 8px}
+.price{font-size:22px;font-weight:800}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 20px 20px 66px;position:relative;display:flex;flex-direction:column;gap:4px}
+.steps li:before{content:counter(s);position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps em{font-style:normal;font-weight:700;color:var(--acc)}
+.steps span{color:var(--mut);font-size:15px}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+@media(max-width:820px){.trust{grid-template-columns:repeat(2,1fr)}}
+.trust div{background:var(--dark);color:#fff;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:4px}
+.trust b{font-size:30px}
+.trust span{opacity:.85;font-size:15px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:10px}
+summary{font-weight:700;cursor:pointer;font-size:17px}
+details p{color:var(--mut);margin-top:8px}
+.formwrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:var(--dark);color:#fff;border-radius:24px;padding:36px;margin-top:56px}
+@media(max-width:820px){.formwrap{grid-template-columns:1fr;padding:24px}}
+.formwrap>*{min-width:0}
+.formwrap .sub{color:#fff;opacity:.8}
+.promise{margin-top:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;opacity:.9}
+form{display:flex;flex-direction:column;gap:12px}
+form label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+input,select,textarea{font:inherit;font-size:16px;border-radius:10px;border:1px solid #cfd6de;padding:12px;color:var(--ink);background:#fff;width:100%}
+.consent{flex-direction:row!important;gap:10px!important;align-items:flex-start;font-weight:400!important;font-size:13px!important;opacity:.9}
+.consent input{width:auto;margin-top:3px}
+.tg{display:none;background:#fff;color:var(--ink);border-radius:16px;padding:18px}
+.tg .bubble{background:#eef6ff;border-radius:12px;padding:12px 14px;font-size:15px;white-space:pre-line;margin-top:10px}
+footer{margin-top:56px;background:#fff;border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+.float{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+@media(min-width:881px){.float{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">Демо-набросок под Вашу задачу. Тексты, цены и контакты условные, фото — места под Ваши. Подставим Ваши данные.</div>
+<nav><div class="wrap">
+  <a class="logo" href="#"><i></i>КП «Название посёлка»</a>
+  <div class="navr"><a class="hide" href="#uslugi">Планировки</a><a class="hide" href="#etapy">Этапы</a><a class="hide" href="#faq">Вопросы</a><a class="btn main small" href="#zayavka">Записаться на просмотр</a></div>
+</div></nav>
+
+<header class="wrap hero">
+  <div>
+    <div class="city">📍 Ваш город и область</div>
+    <h1>Таунхаусы в коттеджном посёлке <span>от 6,5&nbsp;млн&nbsp;₽</span> с участком и парковкой</h1>
+    <p class="lead">Свой вход, свой двор и тишина за городом, а до центра около 30 минут. Готовые дома с отделкой, ипотека от банков-партнёров.</p>
+    <div class="btns">
+      <a class="btn main" href="#zayavka">Записаться на просмотр</a>
+      <a class="btn sec" href="#zayavka">Получить планировки</a>
+    </div>
+    <div class="facts"><span><b>Участок</b> у каждого таунхауса</span><span><b>Ипотека</b> семейная и стандартная</span><span><b>Сдача</b> дом готов к заезду</span></div>
+  </div>
+  <div class="ph hero-ph" role="img" aria-label="Место под главное фото">🏘<span>здесь будет Ваше фото</span></div>
+</header>
+
+<section class="wrap block"><h2>Почему выбирают таунхаус в нашем посёлке</h2><div class="grid4"><div class="card"><div class="big">2 этажа</div><h3>Как частный дом</h3><p>Отдельный вход, никаких соседей сверху и снизу, свой двор для детей и барбекю.</p></div><div class="card"><div class="big">Готов</div><h3>Без хлопот со стройкой</h3><p>Дом уже построен и подключён к коммуникациям: газ, вода, канализация, электричество.</p></div><div class="card"><div class="big">24/7</div><h3>Охрана и шлагбаум</h3><p>Закрытая территория, видеонаблюдение, освещённые улицы.</p></div><div class="card"><div class="big">30 мин</div><h3>До города</h3><p>Асфальтированный подъезд круглый год, рядом школа, магазины и остановка.</p></div></div></section>
+<section class="wrap block" id="uslugi"><h2>Планировки и цены</h2><p class="sub">Цены «от» указаны для примера. Актуальные цены и свободные дома покажем на просмотре.</p><div class="grid3"><div class="card svc"><div class="ph" role="img" aria-label="Место под фото">🏠<span>фото</span></div>
+<h3>Таунхаус 90 м²</h3><p>2 этажа, 2 спальни, кухня-гостиная, участок 2 сотки.</p>
+<div class="meta"><span>90 м²</span><span>2 спальни</span></div>
+<div class="price">от 6,5&nbsp;млн&nbsp;₽</div>
+<a class="btn sec" href="#zayavka" data-svc="Таунхаус 90 м²">Узнать про этот дом</a></div><div class="card svc"><div class="ph" role="img" aria-label="Место под фото">🏡<span>фото</span></div>
+<h3>Таунхаус 120 м²</h3><p>2 этажа, 3 спальни, 2 санузла, терраса, участок 3 сотки.</p>
+<div class="meta"><span>120 м²</span><span>3 спальни</span></div>
+<div class="price">от 8,4&nbsp;млн&nbsp;₽</div>
+<a class="btn sec" href="#zayavka" data-svc="Таунхаус 120 м²">Узнать про этот дом</a></div><div class="card svc"><div class="ph" role="img" aria-label="Место под фото">🏘<span>фото</span></div>
+<h3>Торцевой таунхаус 140 м²</h3><p>Окна на три стороны, 4 спальни, увеличенный участок 4 сотки.</p>
+<div class="meta"><span>140 м²</span><span>4 спальни</span></div>
+<div class="price">от 9,9&nbsp;млн&nbsp;₽</div>
+<a class="btn sec" href="#zayavka" data-svc="Торцевой таунхаус 140 м²">Узнать про этот дом</a></div></div></section>
+<section class="wrap block" id="etapy"><h2>Как купить таунхаус</h2><p class="sub">От звонка до ключей. Помогаем на каждом шаге.</p><ol class="steps"><li><b>Звонок или заявка</b><span>Расскажем о свободных домах и ценах, подберём планировку.</span></li><li><b>Просмотр</b><span>Покажем дома и посёлок в удобный день, в том числе в выходные.</span></li><li><b>Бронь</b><span>Закрепим выбранный дом за Вами, пока готовите документы.</span></li><li><b>Ипотека</b><span>Поможем подать заявку в банки-партнёры, в том числе на семейную ипотеку.</span></li><li><b>Сделка</b><span>Оформляем договор и регистрацию права собственности.</span></li><li><b>Ключи</b><span>Передаём дом и документы. Можно заезжать.</span></li></ol></section>
+<section class="wrap block" id="cases"><h2>Посёлок сегодня</h2><p class="sub">Здесь будут реальные фото посёлка, домов, улиц и инфраструктуры.</p>
+<div class="grid3"><div class="card case"><div class="ph tall" role="img" aria-label="Место под фото объекта">📷<span>фото объекта</span></div><h3>Улицы и въезд</h3><p>Фото асфальта, освещения и шлагбаума (пример).</p></div><div class="card case"><div class="ph tall" role="img" aria-label="Место под фото объекта">📷<span>фото объекта</span></div><h3>Дома с отделкой</h3><p>Фото кухни-гостиной, спален и санузлов (пример).</p></div><div class="card case"><div class="ph tall" role="img" aria-label="Место под фото объекта">📷<span>фото объекта</span></div><h3>Двор и участок</h3><p>Фото террасы, газона и парковки (пример).</p></div></div></section>
+<section class="wrap block"><h2>Надёжный застройщик</h2>
+<div class="trust"><div><b>N лет</b><span>строим посёлки</span></div><div><b>N домов</b><span>уже передано</span></div><div><b>ДДУ / ДКП</b><span>прозрачная сделка</span></div><div><b>ИНН</b><span>реквизиты на сайте</span></div></div></section>
+<section class="wrap block" id="faq"><h2>Частые вопросы</h2><details><summary>Можно купить в ипотеку?</summary><p>Да, работаем с банками-партнёрами, помогаем с семейной и стандартной ипотекой и маткапиталом.</p></details><details><summary>Какие коммуникации подключены?</summary><p>Газ, электричество, вода и канализация. Счета платите по своим счётчикам.</p></details><details><summary>Есть ли рядом школа и магазины?</summary><p>Да, школа, детский сад и магазины в нескольких минутах езды (уточните для своего посёлка).</p></details><details><summary>Сколько платить за содержание посёлка?</summary><p>Фиксированный ежемесячный платёж за охрану, вывоз мусора и уборку улиц. Сумму назовём на просмотре.</p></details><details><summary>Можно посмотреть в выходные?</summary><p>Да, просмотры каждый день по записи.</p></details></section>
+
+<section class="wrap" id="zayavka"><div class="formwrap">
+  <div>
+    <h2>Записаться на просмотр</h2><p class="sub">Оставьте телефон: менеджер перезвонит, расскажет о свободных домах и подберёт время просмотра.</p>
+    <div class="promise"><span>✓ Перезвоним в течение часа</span><span>✓ Без спама</span><span>✓ Покажем дома в удобный день</span></div>
+  </div>
+  <div>
+    <form id="f">
+      <label>Имя<input name="name" required autocomplete="name"></label>
+      <label>Телефон<input name="phone" type="tel" required autocomplete="tel" placeholder="+7"></label>
+      <label>Планировка<select name="svc"><option>Таунхаус 90 м²</option><option>Таунхаус 120 м²</option><option>Торцевой таунхаус 140 м²</option><option>Другое / не знаю</option></select></label>
+      <label>Оплата<input name="pay" placeholder="Ипотека, маткапитал или наличные"></label><label>Связь<input name="contact" placeholder="Удобный способ связи: звонок, MAX, Telegram, WhatsApp"></label>
+      <label class="consent"><input type="checkbox" required> <span>Согласен на обработку персональных данных по <a href="politika.html" target="_blank">политике</a></span></label>
+      <button class="btn main" type="submit">Записаться на просмотр</button>
+    </form>
+    <div class="tg" id="tg"><b>✅ Заявка отправлена (демо)</b><div style="font-size:14px;color:var(--mut);margin-top:4px">Так она придёт владельцу в Telegram:</div><div class="bubble" id="bubble"></div></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b style="color:var(--ink)">КП «Название посёлка»</b><br>Ваш город и область<br>Телефон и адрес — подставим Ваши</div>
+  <div>Реквизиты компании — подставим Ваши<br><a href="politika.html">Политика обработки персональных данных</a></div>
+  <div>Демо-набросок. Не является публичной офертой.</div>
+</div></footer>
+<a class="btn main float" href="#zayavka">Записаться на просмотр</a>
+<script>
+document.querySelectorAll("[data-svc]").forEach(a=>a.addEventListener("click",()=>{const s=document.querySelector("select[name=svc]");s.value=a.dataset.svc}));
+document.getElementById("f").addEventListener("submit",e=>{
+  e.preventDefault();const f=new FormData(e.target),L={"pay": "Оплата", "contact": "Связь"};
+  let t="🔔 Новая заявка с сайта\n\n👤 "+f.get("name")+"\n📞 "+f.get("phone")+"\n📌 "+f.get("svc");
+  for(const k in L){if(f.get(k))t+="\n"+L[k]+": "+f.get(k)}
+  document.getElementById("bubble").textContent=t;e.target.style.display="none";document.getElementById("tg").style.display="block";
+});
+</script>
+</body>
+</html>

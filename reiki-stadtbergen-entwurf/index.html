@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Reiki & Thai-Yoga-Massage in Stadtbergen | Viktor Haidalin (Demo-Entwurf)</title>
+<meta name="description" content="Reiki, Fernreiki, Reiki für Tiere und Thai-Yoga-Massage in Stadtbergen bei Augsburg. Termin online anfragen. Auf Deutsch und Russisch.">
+<style>
+:root{--bg:#f7f3ec;--card:#fffdf9;--ink:#2d2a26;--mut:#6d665d;--sage:#6f8a6e;--sage-d:#4f6a4f;--sand:#e9e0d1;--line:#e2d8c8;--gold:#b08a4e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2;margin:0 0 .5em}
+a{color:var(--sage-d)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.demo{background:#2d2a26;color:#f7f3ec;font-size:14px;text-align:center;padding:8px 16px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:9}
+header{position:sticky;top:0;background:rgba(247,243,236,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.logo{font-family:Georgia,serif;font-size:20px;font-weight:600;color:var(--ink);text-decoration:none}
+.logo small{display:block;font:13px/1.2 -apple-system,Arial,sans-serif;color:var(--mut)}
+.links{display:flex;gap:18px;align-items:center}
+.links a{color:var(--ink);text-decoration:none;font-size:15px}
+.links a.btn{color:#fff}
+.floating.hide{display:none}
+.btn{display:inline-block;background:var(--sage);color:#fff;text-decoration:none;border:0;border-radius:999px;padding:12px 22px;font-weight:600;font-size:16px;cursor:pointer}
+.btn:hover,.btn:focus-visible{background:var(--sage-d)}
+.btn.sec{background:transparent;color:var(--sage-d);border:2px solid var(--sage)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{padding:56px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:44px}
+.hero h1 span{color:var(--sage-d)}
+.lead{font-size:19px;color:var(--mut);margin:0 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--mut);font-size:15px;padding:0;margin:0;list-style:none}
+.facts b{color:var(--ink)}
+.photo{aspect-ratio:4/5;border-radius:24px;background:linear-gradient(160deg,#e3d9c6,#cfd9c8);display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:15px;text-align:center;padding:20px;border:1px dashed #bfb39f}
+section{padding:48px 0}
+.sub{color:var(--mut);margin:-4px 0 26px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.card h3{font-size:22px}
+.card p{color:var(--mut);margin:0 0 14px;font-size:16px}
+.price{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.price div{display:flex;justify-content:space-between;font-size:16px}
+.price b{color:var(--ink)}
+.card .btn{margin-top:14px;text-align:center;padding:10px 16px;font-size:15px}
+.hint{background:var(--sand);border-radius:14px;padding:14px 18px;font-size:15px;color:#4a443d;margin-top:22px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;counter-increment:s}
+.steps li:before{content:counter(s);display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--sage);color:#fff;align-items:center;justify-content:center;font-weight:700;margin-bottom:8px}
+.steps b{display:block;margin-bottom:4px}
+.steps span{color:var(--mut);font-size:15px}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center}
+.about .photo{aspect-ratio:1/1}
+.quote{font-family:Georgia,serif;font-size:21px;border-left:4px solid var(--sage);padding-left:16px;margin:18px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mut);margin:10px 0 0}
+.formwrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #cbbfab;border-radius:10px;background:#fff}
+textarea{min-height:80px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mut)}
+.check input{width:auto;margin-top:4px}
+.out{display:none;background:#1f2a1f;color:#e9f1e6;border-radius:16px;padding:18px;font-size:15px;white-space:pre-line}
+.out b{color:#bfe0b5}
+.contact{list-style:none;padding:0;margin:0 0 18px}
+.contact li{margin:6px 0}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:14px}
+footer a{color:var(--mut)}
+.floating{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+@media (max-width:900px){.hero,.about,.formwrap{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.links a:not(.btn){display:none}.hero h1{font-size:34px}.photo{aspect-ratio:16/10}}
+@media (max-width:560px){.grid,.steps{grid-template-columns:1fr}.hero{padding-top:32px}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<div class="demo" role="note">Demo-Entwurf zur Abstimmung. Texte und Preise von reiki-stadtbergen.de übernommen und überarbeitet, Fotos sind Platzhalter. Erstellt von Andrei Onishchenko. <a href="hinweise.html" style="color:#f3d9a6">Hinweise zur aktuellen Website (DE/RU) →</a></div>
+
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#">Reiki Stadtbergen<small>Viktor Haidalin · Reiki-Meister</small></a>
+  <nav class="links" aria-label="Hauptmenü">
+   <a href="#angebote">Angebote</a><a href="#ablauf">Ablauf</a><a href="#ueber">Über mich</a><a href="#fragen">Fragen</a>
+   <a class="btn" href="#termin">Termin anfragen</a>
+  </nav>
+ </div>
+</header>
+
+<main id="inhalt">
+<div class="wrap hero">
+ <div>
+  <h1>Reiki und Thai-Yoga-Massage in Stadtbergen <span>bei Augsburg</span></h1>
+  <p class="lead">Eine Stunde nur für dich: zur Ruhe kommen, durchatmen, neue Kraft schöpfen. Sanftes Reiki nach dem Usui-System, Fernreiki und Thai-Yoga-Massage, auch für deinen tierischen Begleiter.</p>
+  <div class="cta">
+   <a class="btn" href="#termin">Termin anfragen</a>
+   <a class="btn sec" href="#angebote">Angebote und Preise</a>
+  </div>
+  <ul class="facts">
+   <li><b>Reiki-Meister</b> Usui-System seit 2024</li>
+   <li><b>Thai-Yoga-Massage</b> zertifiziert 2025</li>
+   <li><b>Deutsch</b> und <b>Russisch</b></li>
+  </ul>
+ </div>
+ <div class="photo" role="img" aria-label="Platzhalter für ein Foto aus der Praxis">Hier kommt ein ruhiges Foto aus deiner Praxis<br>(Behandlungsraum oder Porträt)</div>
+</div>
+
+<section id="angebote">
+ <div class="wrap">
+  <h2>Angebote und Preise</h2>
+  <p class="sub">Alle Preise inklusive Vorgespräch. Termine nach Vereinbarung, in Stadtbergen oder auf Wunsch bei dir zu Hause.</p>
+  <div class="grid">
+   <article class="card">
+    <h3>Ganzkörper-Reiki</h3>
+    <p>Sanftes Handauflegen nach dem Usui-System. Eine Zeit der tiefen Entspannung, in der du zur Ruhe kommen und neue Energie schöpfen kannst.</p>
+    <div class="price"><div><span>60 Minuten</span><b>65 €</b></div></div>
+    <a class="btn" href="#termin" data-svc="Ganzkörper-Reiki 60 Min">Diesen Termin anfragen</a>
+   </article>
+   <article class="card">
+    <h3>Reiki und Chakren</h3>
+    <p>Reiki mit Blick auf die sieben Chakren, vom Wurzel- bis zum Kronenchakra. Für alle, die sich bewusst Zeit für innere Balance nehmen möchten.</p>
+    <div class="price"><div><span>Dauer und Preis</span><b>nach Absprache</b></div></div>
+    <a class="btn" href="#termin" data-svc="Reiki und Chakren">Diesen Termin anfragen</a>
+   </article>
+   <article class="card">
+    <h3>Fernreiki</h3>
+    <p>Reiki ohne gemeinsamen Ort: du bleibst bequem zu Hause, wir vereinbaren eine feste Zeit. Für dich oder dein Tier.</p>
+    <div class="price"><div><span>Fernreiki für dich</span><b>39 €</b></div><div><span>Fernreiki für dein Tier</span><b>39 €</b></div></div>
+    <a class="btn" href="#termin" data-svc="Fernreiki">Diesen Termin anfragen</a>
+   </article>
+   <article class="card">
+    <h3>Reiki für Tiere</h3>
+    <p>Tiere reagieren oft sehr feinfühlig auf Reiki. Eine ruhige Begleitung, die Stress und Unruhe mindern und die Verbindung zwischen dir und deinem Tier stärken kann.</p>
+    <div class="price"><div><span>Termin und Preis</span><b>nach Absprache</b></div></div>
+    <a class="btn" href="#termin" data-svc="Reiki für Tiere">Diesen Termin anfragen</a>
+   </article>
+   <article class="card">
+    <h3>Thai-Yoga-Massage</h3>
+    <p>Dehnungen, sanfter Druck und bewusste Atmung auf der Matte. Für mehr Beweglichkeit, Entspannung und eine Pause vom Alltag.</p>
+    <div class="price"><div><span>45 Minuten</span><b>69 €</b></div><div><span>60 Minuten</span><b>79 €</b></div></div>
+    <a class="btn" href="#termin" data-svc="Thai-Yoga-Massage">Diesen Termin anfragen</a>
+   </article>
+   <article class="card">
+    <h3>Myofasziale Massage</h3>
+    <p>Gezielte Techniken für Muskulatur und Faszien, ideal nach Sport, langem Sitzen oder Stehen. Auch bei dir zu Hause, in Firmen oder Sportvereinen.</p>
+    <div class="price"><div><span>Preis</span><b>nach Absprache</b></div></div>
+    <a class="btn" href="#termin" data-svc="Myofasziale Massage">Diesen Termin anfragen</a>
+   </article>
+  </div>
+  <p class="hint">Außerdem: <b>energetische Hausreinigung</b> für Haus, Wohnung, Büro oder Gegenstände, mit Reiki und Räuchern mit Kräutern. Angebot auf Anfrage.</p>
+  <p class="hint"><b>Wichtiger Hinweis:</b> Reiki und meine Massagen dienen der Entspannung und dem Wohlbefinden. Sie ersetzen keine ärztliche, psychotherapeutische oder tierärztliche Untersuchung und Behandlung. Bei Beschwerden wende dich bitte zuerst an deinen Arzt.</p>
+ </div>
+</section>
+
+<section id="ablauf">
+ <div class="wrap">
+  <h2>So läuft ein Termin ab</h2>
+  <ol class="steps">
+   <li><b>Anfrage</b><span>Du wählst ein Angebot und schreibst mir per Formular, WhatsApp oder Telefon.</span></li>
+   <li><b>Rückmeldung</b><span>Ich melde mich innerhalb eines Tages und schlage dir einen Termin vor.</span></li>
+   <li><b>Vorgespräch</b><span>Vor der Sitzung sprechen wir kurz über deine Wünsche und dein Befinden.</span></li>
+   <li><b>Deine Zeit</b><span>Bequeme Kleidung genügt. Danach in Ruhe nachspüren und ein Glas Wasser trinken.</span></li>
+  </ol>
+ </div>
+</section>
+
+<section id="ueber">
+ <div class="wrap about">
+  <div class="photo" role="img" aria-label="Platzhalter für ein Porträt von Viktor Haidalin">Porträtfoto Viktor Haidalin</div>
+  <div>
+   <h2>Über mich</h2>
+   <p>Ich bin Viktor Haidalin und leite eine Cafeteria an der Universität Augsburg. Dort habe ich gelernt, wie wichtig ein Ort der Begegnung und des Wohlbefindens ist. 2023 hat mich eine Mitarbeiterin zum Reiki gebracht, seit 2024 bin ich Reiki-Meister im Usui-System. Im Juni 2025 kam das Zertifikat für Thai-Yoga-Massage dazu.</p>
+   <p class="quote">„Ich möchte Menschen und Tiere auf ihrem Weg zu mehr Wohlbefinden begleiten, mit Empathie, Respekt und einem ganzheitlichen Blick.“</p>
+   <p>Du kannst mich gerne auf <b>Deutsch</b> oder <b>Russisch</b> kontaktieren.</p>
+  </div>
+ </div>
+</section>
+
+<section id="fragen">
+ <div class="wrap">
+  <h2>Häufige Fragen</h2>
+  <details><summary>Was muss ich zu einer Reiki-Sitzung mitbringen?</summary><p>Nur bequeme Kleidung. Reiki findet bekleidet statt, du liegst entspannt auf einer Liege.</p></details>
+  <details><summary>Wie funktioniert Fernreiki?</summary><p>Wir vereinbaren eine feste Uhrzeit. Du machst es dir zu Hause gemütlich, ich arbeite zur gleichen Zeit aus der Ferne. Danach können wir kurz telefonieren.</p></details>
+  <details><summary>Kann ich mit meinem Tier kommen?</summary><p>Ja, oder ich komme zu euch. Den Ablauf besprechen wir vorher, damit sich dein Tier wohlfühlt.</p></details>
+  <details><summary>Kann ich einen Termin absagen?</summary><p>Ja, bitte spätestens 24 Stunden vorher. Die genauen Bedingungen findest du in den AGB.</p></details>
+  <details><summary>Sprichst du auch Russisch?</summary><p>Да, конечно. Ich berate dich gerne auf Deutsch oder Russisch.</p></details>
+ </div>
+</section>
+
+<section id="termin">
+ <div class="wrap formwrap">
+  <div>
+   <h2>Termin anfragen</h2>
+   <p class="sub">Schreib mir kurz, was du dir wünschst. Ich melde mich innerhalb eines Tages mit einem Terminvorschlag.</p>
+   <ul class="contact">
+    <li><b>Adresse:</b> Hangweg 1, 86391 Stadtbergen</li>
+    <li><b>Telefon / WhatsApp:</b> <a href="tel:+4917683109169">0176 83109169</a></li>
+    <li><b>E-Mail:</b> <a href="mailto:viktor.haidalin@gmail.com">viktor.haidalin@gmail.com</a></li>
+   </ul>
+   <div class="out" id="out" aria-live="polite"></div>
+  </div>
+  <form id="f" novalidate>
+   <label for="svc">Angebot</label>
+   <select id="svc" name="svc">
+    <option>Ganzkörper-Reiki 60 Min</option><option>Reiki und Chakren</option><option>Fernreiki</option><option>Reiki für Tiere</option><option>Thai-Yoga-Massage</option><option>Myofasziale Massage</option><option>Energetische Hausreinigung</option>
+   </select>
+   <label for="name">Dein Name</label>
+   <input id="name" name="name" autocomplete="name" required>
+   <label for="tel">Telefon oder WhatsApp</label>
+   <input id="tel" name="tel" type="tel" autocomplete="tel" required>
+   <label for="wann">Wann passt es dir?</label>
+   <input id="wann" name="wann" placeholder="z. B. Dienstag oder Donnerstag ab 17 Uhr">
+   <label for="msg">Nachricht (optional)</label>
+   <textarea id="msg" name="msg"></textarea>
+   <label class="check"><input type="checkbox" id="ok" required> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden (siehe Datenschutz).</span></label>
+   <p id="err" role="alert" style="color:#9b2c2c;font-size:14px;margin:8px 0 0"></p>
+   <button class="btn" type="submit" style="margin-top:14px;width:100%">Termin anfragen</button>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">Reiki Stadtbergen · Viktor Haidalin · <a href="https://www.reiki-stadtbergen.de/impressum">Impressum</a> · <a href="https://www.reiki-stadtbergen.de/datenschutz">Datenschutz</a> · <a href="https://www.reiki-stadtbergen.de/agb">AGB</a></div>
+</footer>
+
+<a class="btn floating" href="#termin">Termin anfragen</a>
+
+<script>
+document.querySelectorAll('[data-svc]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('svc');[...s.options].forEach(function(o){if(o.text.indexOf(a.dataset.svc.split(' 60')[0])===0)s.value=o.text})})});
+document.getElementById('f').addEventListener('submit',function(e){
+ e.preventDefault();
+ var n=document.getElementById('name').value.trim(),t=document.getElementById('tel').value.trim(),err=document.getElementById('err');
+ if(!n||t.replace(/\D/g,'').length<6){err.textContent='Bitte Name und Telefonnummer angeben.';return}
+ if(!document.getElementById('ok').checked){err.textContent='Bitte der Speicherung der Angaben zustimmen.';return}
+ err.textContent='';
+ var o=document.getElementById('out');
+ o.innerHTML='<b>Demo: So kommt die Anfrage bei dir an</b> (per WhatsApp, Telegram oder E-Mail)\n\n🗓 Neue Terminanfrage\nAngebot: '+esc(document.getElementById('svc').value)+'\nName: '+esc(n)+'\nTelefon: '+esc(t)+'\nWunschzeit: '+esc(document.getElementById('wann').value||'–')+'\nNachricht: '+esc(document.getElementById('msg').value||'–');
+ o.style.display='block';o.scrollIntoView({behavior:'smooth',block:'center'});
+});
+var fl=document.querySelector('.floating');if('IntersectionObserver' in window){new IntersectionObserver(function(e){fl.classList.toggle('hide',e[0].isIntersecting)},{threshold:0.05}).observe(document.getElementById('termin'))}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+</script>
+</body>
+</html>

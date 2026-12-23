@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Перетяжкофф в Краснодаре | демо-набросок</title>
+<meta name="description" content="Демо-набросок сайта для салона перетяжки мебели «Перетяжкофф»: заявка с фото мебели за минуту, ответ мастера с ценой.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ec;--card:#fffdf8;--line:#e2dccd;--ink:#22241f;--mut:#6d6f66;
+  --acc:#3f5a3c;--acc2:#d98a3d;--soft:#e7eedf;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,-apple-system,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.demo{background:var(--acc2);color:#2a1a08;font-size:14px;padding:8px 16px;text-align:center;font-weight:600}
+header.top{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.logo{font:800 22px Rubik,sans-serif;letter-spacing:-.01em}
+.logo span{color:var(--acc2)}
+nav a{color:var(--mut);text-decoration:none;margin-left:20px;font-size:14px}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:14px;padding:14px 22px;font:700 15px Rubik,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+h1,h2,h3{font-family:Rubik,sans-serif;line-height:1.08;letter-spacing:-.01em}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center;padding-top:52px;padding-bottom:60px}
+.hero h1{font-size:clamp(36px,5.6vw,62px);margin:0 0 16px;font-weight:800}
+.hero h1 mark{background:linear-gradient(transparent 58%,rgba(217,138,61,.45) 58%);color:inherit}
+.hero p.lead{color:var(--mut);font-size:18px;margin:0 0 24px;max-width:520px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:24px;flex-wrap:wrap;margin-top:26px;color:var(--mut);font-size:14px}
+.facts b{display:block;color:var(--ink);font:700 22px Rubik,sans-serif}
+.ba{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ba figure{margin:0;border-radius:18px;padding:14px 10px 10px;text-align:center}
+.ba figure.old{background:#ece6da}
+.ba figure.new{background:var(--soft)}
+.ba svg{width:100%;height:auto;display:block}
+.ba figcaption{font:700 14px Rubik,sans-serif;margin-top:6px;color:var(--mut)}
+.ba .cap{grid-column:1/-1;font-size:12px;color:var(--mut);text-align:center}
+section{padding:64px 0}
+section.alt{background:#efeadf}
+h2{font-size:clamp(28px,4vw,42px);margin:0 0 8px;font-weight:800}
+.sub{color:var(--mut);margin:0 0 28px;max-width:680px}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.how i{display:flex;width:44px;height:44px;border-radius:12px;background:var(--soft);align-items:center;justify-content:center;font-style:normal;font-size:22px;margin-bottom:10px}
+.how b{display:block;font-family:Rubik,sans-serif;margin-bottom:4px}
+.how p{margin:0;color:var(--mut);font-size:14px}
+.quiz{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.q{margin-bottom:22px}
+.q > b{display:block;font:700 17px Rubik,sans-serif;margin-bottom:10px}
+.q > b span{color:var(--acc2)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 8px;text-align:center;cursor:pointer;font:600 14px Inter,sans-serif;color:var(--ink)}
+.opt svg{width:72px;height:46px;display:block;margin:0 auto 4px}
+.opt.on{border-color:var(--acc);background:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:600 14px Inter,sans-serif;cursor:pointer;color:var(--ink)}
+.chip.on{border-color:var(--acc);background:var(--soft)}
+.drop{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:2px dashed var(--line);border-radius:16px;padding:14px;background:#fff}
+.drop input{max-width:100%}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.sum{position:sticky;top:78px}
+.sum h3{margin:0 0 10px;font-size:22px}
+.sum ul{list-style:none;margin:0 0 14px;padding:0;font-size:14px}
+.sum li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}
+.sum li span{color:var(--mut)}
+.sum li b{text-align:right}
+form.req{display:grid;gap:10px}
+form.req input:not([type=checkbox]){width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px;font:15px Inter,sans-serif;color:var(--ink)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mut)}
+.agree input{width:18px;height:18px;margin-top:2px;accent-color:var(--acc);flex:none}
+.note{font-size:12px;color:var(--mut);margin:10px 0 0}
+.tg{display:none;margin-top:16px;background:#17212b;color:#f3f4f6;border-radius:14px;padding:14px 16px;font-size:14px;white-space:pre-wrap}
+.tg .h{color:#6ab3f3;font-weight:700;margin-bottom:6px;white-space:normal}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.rev .st{color:var(--acc2);letter-spacing:2px}
+.rev p{margin:8px 0 10px;font-size:15px}
+.rev small{color:var(--mut)}
+.contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.contacts div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.contacts b{display:block;font-family:Rubik,sans-serif;margin-bottom:4px}
+.contacts span{color:var(--mut);font-size:14px}
+footer{padding:28px 0 40px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+footer p{margin:6px 0}
+@media (max-width:860px){
+  nav{display:none}
+  .hero,.quiz,.revs,.contacts{grid-template-columns:minmax(0,1fr)}
+  .how{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sum{position:static}
+  header.top .btn{padding:10px 14px;font-size:14px}
+}
+@media (max-width:420px){ .opts{grid-template-columns:repeat(2,minmax(0,1fr))} }
+</style>
+</head>
+<body>
+
+<div class="demo">Демо-набросок для салона «Перетяжкофф». Это не официальный сайт. Факты и отзывы взяты из открытой карточки 2ГИС.</div>
+
+<header class="top"><div class="wrap">
+  <div class="logo">Перетяжк<span>офф</span></div>
+  <nav><a href="#kak">Как работаем</a><a href="#cena">Узнать цену</a><a href="#otzyvy">Отзывы</a><a href="#kontakty">Контакты</a></nav>
+  <a class="btn" href="#cena">Узнать цену</a>
+</div></header>
+
+<div class="wrap hero">
+  <div>
+    <h1>Перетяжка мебели в Краснодаре <mark>с вывозом</mark></h1>
+    <p class="lead">Диваны, кресла, стулья и кровати. Пришлите фото мебели, мастер ответит с ценой. Сами заберём и привезём обратно.</p>
+    <div class="cta"><a class="btn" href="#cena">Узнать цену по фото</a><a class="btn ghost" href="#kak">Как это работает</a></div>
+    <div class="facts"><div><b>4,9 ★</b>68 оценок в 2ГИС</div><div><b>9:00–21:00</b>ежедневно, по звонку</div><div><b>Прикубанский</b>ул. Агрохимическая, 134</div></div>
+  </div>
+  <div class="ba" aria-label="Иллюстрация: диван до и после перетяжки">
+    <figure class="old">
+      <svg viewBox="0 0 200 120" aria-hidden="true">
+        <rect x="18" y="34" width="164" height="44" rx="10" fill="#a89a84"/>
+        <rect x="10" y="52" width="28" height="44" rx="9" fill="#978a75"/>
+        <rect x="162" y="52" width="28" height="44" rx="9" fill="#978a75"/>
+        <rect x="34" y="64" width="132" height="30" rx="8" fill="#b6a891"/>
+        <path d="M60 40 l8 10 M120 44 l-6 12 M90 70 l10 8 M140 70 l-8 10" stroke="#7d705d" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="110" cy="80" r="5" fill="#8f8270"/>
+        <rect x="24" y="96" width="8" height="12" rx="2" fill="#6b5f4f"/><rect x="168" y="96" width="8" height="12" rx="2" fill="#6b5f4f"/>
+      </svg>
+      <figcaption>До</figcaption>
+    </figure>
+    <figure class="new">
+      <svg viewBox="0 0 200 120" aria-hidden="true">
+        <rect x="18" y="30" width="164" height="46" rx="12" fill="#3f5a3c"/>
+        <rect x="10" y="50" width="28" height="46" rx="10" fill="#34502f"/>
+        <rect x="162" y="50" width="28" height="46" rx="10" fill="#34502f"/>
+        <rect x="34" y="62" width="64" height="32" rx="9" fill="#4d6b49"/>
+        <rect x="102" y="62" width="64" height="32" rx="9" fill="#4d6b49"/>
+        <rect x="40" y="38" width="30" height="22" rx="7" fill="#d98a3d"/>
+        <rect x="24" y="96" width="8" height="12" rx="2" fill="#2a2a24"/><rect x="168" y="96" width="8" height="12" rx="2" fill="#2a2a24"/>
+      </svg>
+      <figcaption>После</figcaption>
+    </figure>
+    <div class="cap">Иллюстрация. В настоящем сайте здесь будут Ваши фото «до и после».</div>
+  </div>
+</div>
+
+<section class="alt" id="kak"><div class="wrap">
+  <h2>Как это работает</h2>
+  <p class="sub">Так описывают работу с «Перетяжкофф» клиенты в отзывах 2ГИС.</p>
+  <div class="how">
+    <div><i>📷</i><b>Фото и вопрос</b><p>Присылаете фото мебели. «Быстро отвечают на сообщения», пишут клиенты.</p></div>
+    <div><i>🚚</i><b>Забираем сами</b><p>«На следующий день приехали, забрали».</p></div>
+    <div><i>🧵</i><b>Перетяжка</b><p>Помогаем подобрать ткань: «материал подобран идеально».</p></div>
+    <div><i>🛋️</i><b>Привозим и собираем</b><p>«Вернули в оговоренные сроки, собрали».</p></div>
+  </div>
+</div></section>
+
+<section id="cena"><div class="wrap">
+  <h2>Узнать цену за минуту</h2>
+  <p class="sub">Ответьте на три вопроса и приложите фото. Мастер посмотрит и пришлёт цену в WhatsApp или Telegram.</p>
+  <div class="quiz">
+    <div class="panel">
+      <div class="q"><b><span>1.</span> Что перетягиваем?</b><div class="opts" id="what"></div></div>
+      <div class="q"><b><span>2.</span> Что нужно сделать?</b><div class="chips" id="work"></div></div>
+      <div class="q"><b><span>3.</span> Какая ткань нравится?</b><div class="chips" id="fab"></div></div>
+      <div class="q" style="margin-bottom:0"><b><span>4.</span> Фото мебели</b>
+        <label class="drop"><input type="file" id="ph" accept="image/*" multiple><span style="font-size:14px;color:var(--mut)">1–3 фото, можно с телефона</span></label>
+        <div class="thumbs" id="thumbs"></div>
+        <p class="note">В демо фото никуда не отправляются, они видны только на Вашем экране.</p>
+      </div>
+    </div>
+    <aside class="panel sum">
+      <h3>Ваша заявка</h3>
+      <ul id="list"></ul>
+      <form class="req" id="req" novalidate>
+        <input name="name" placeholder="Ваше имя" autocomplete="off">
+        <input name="phone" placeholder="Телефон" inputmode="tel" autocomplete="off">
+        <div class="chips" id="via"></div>
+        <label class="agree"><input type="checkbox" id="agree"> Согласен на обработку персональных данных для ответа на заявку (в настоящем сайте здесь будет ссылка на политику).</label>
+        <button class="btn" id="send" type="submit" disabled>Узнать цену</button>
+      </form>
+      <div class="tg" id="tg"><div class="h">Так заявка пришла бы мастеру в Telegram</div><div id="tgtext"></div></div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="alt" id="otzyvy"><div class="wrap">
+  <h2>Что пишут клиенты</h2>
+  <p class="sub">Фрагменты открытых отзывов о «Перетяжкофф» в 2ГИС.</p>
+  <div class="revs">
+    <div class="rev"><div class="st">★★★★★</div><p>«Быстро отвечают на сообщения. На следующий день приехали, забрали. Через неделю привезли всё как новое».</p><small>отзыв в 2ГИС</small></div>
+    <div class="rev"><div class="st">★★★★★</div><p>«Долго выбирал фирму по перетяжке дивана… Обратился к этим ребятам, и здесь всё сошлось: цена, качество и сроки».</p><small>Сергей, 2ГИС</small></div>
+    <div class="rev"><div class="st">★★★★★</div><p>«Нужно было перетянуть спинки у дивана. Сделали всё отлично! Материал подобран идеально».</p><small>Виктория, 2ГИС</small></div>
+  </div>
+</div></section>
+
+<section id="kontakty"><div class="wrap">
+  <h2>Контакты</h2>
+  <div class="contacts">
+    <div><b>Адрес</b><span>Краснодар, ул. Агрохимическая, 134, цокольный этаж</span></div>
+    <div><b>Режим</b><span>Ежедневно с 9:00 до 21:00, по предварительному звонку</span></div>
+    <div><b>Связь</b><span>WhatsApp, Telegram, ВКонтакте. Оплата наличными или переводом. В настоящем сайте здесь будут кнопки.</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>Демо-набросок.</b> Сделан Андреем как пример сайта для «Перетяжкофф», без заказа и без участия салона. Адрес, режим работы и отзывы взяты из открытой карточки 2ГИС.</p>
+  <p>Иллюстрации нарисованы для демо. В настоящем сайте: Ваши фото работ, цены «от», кнопки мессенджеров, политика конфиденциальности и реальная отправка заявок.</p>
+</div></footer>
+
+<script>
+const ICON = {
+ "Прямой диван":'<rect x="8" y="10" width="56" height="18" rx="5" fill="#4d6b49"/><rect x="4" y="18" width="10" height="20" rx="4" fill="#3f5a3c"/><rect x="58" y="18" width="10" height="20" rx="4" fill="#3f5a3c"/><rect x="14" y="24" width="44" height="12" rx="4" fill="#6b8a66"/>',
+ "Угловой диван":'<rect x="6" y="8" width="40" height="16" rx="5" fill="#4d6b49"/><rect x="40" y="8" width="26" height="34" rx="5" fill="#4d6b49"/><rect x="8" y="20" width="36" height="12" rx="4" fill="#6b8a66"/><rect x="42" y="20" width="22" height="20" rx="4" fill="#6b8a66"/>',
+ "Кресло":'<rect x="22" y="6" width="28" height="22" rx="6" fill="#4d6b49"/><rect x="16" y="18" width="10" height="20" rx="4" fill="#3f5a3c"/><rect x="46" y="18" width="10" height="20" rx="4" fill="#3f5a3c"/><rect x="24" y="24" width="24" height="12" rx="4" fill="#6b8a66"/>',
+ "Стулья":'<rect x="12" y="4" width="16" height="18" rx="3" fill="#4d6b49"/><rect x="10" y="22" width="20" height="6" rx="2" fill="#6b8a66"/><rect x="12" y="28" width="3" height="14" fill="#3f5a3c"/><rect x="25" y="28" width="3" height="14" fill="#3f5a3c"/><rect x="42" y="4" width="16" height="18" rx="3" fill="#4d6b49"/><rect x="40" y="22" width="20" height="6" rx="2" fill="#6b8a66"/><rect x="42" y="28" width="3" height="14" fill="#3f5a3c"/><rect x="55" y="28" width="3" height="14" fill="#3f5a3c"/>',
+ "Кровать":'<rect x="6" y="6" width="14" height="32" rx="4" fill="#4d6b49"/><rect x="18" y="20" width="48" height="14" rx="4" fill="#6b8a66"/><rect x="22" y="16" width="14" height="8" rx="3" fill="#d98a3d"/><rect x="60" y="30" width="6" height="10" fill="#3f5a3c"/>',
+ "Другое":'<circle cx="24" cy="24" r="5" fill="#4d6b49"/><circle cx="36" cy="24" r="5" fill="#6b8a66"/><circle cx="48" cy="24" r="5" fill="#d98a3d"/>'
+};
+const WHAT = Object.keys(ICON);
+const WORK = ["Перетяжка","Замена поролона","Ремонт каркаса или механизма","Не знаю, подскажите"];
+const FAB  = ["Велюр","Рогожка","Экокожа","Микровелюр","Помогите выбрать"];
+const VIA  = ["WhatsApp","Telegram","Позвонить"];
+const st = {what:0, work:0, fab:4, via:0, photos:0};
+const $ = id => document.getElementById(id);
+
+$("what").innerHTML = WHAT.map((n,i)=>`<button type="button" class="opt${i===st.what?" on":""}" data-i="${i}"><svg viewBox="0 0 72 46">${ICON[n]}</svg>${n}</button>`).join("");
+$("what").onclick = e => { const b=e.target.closest(".opt"); if(!b) return; st.what=+b.dataset.i; [...$("what").children].forEach((x,i)=>x.classList.toggle("on",i===st.what)); draw(); };
+function chips(id, arr, key){
+  $(id).innerHTML = arr.map((n,i)=>`<button type="button" class="chip${i===st[key]?" on":""}" data-i="${i}">${n}</button>`).join("");
+  $(id).onclick = e => { const b=e.target.closest(".chip"); if(!b) return; st[key]=+b.dataset.i; chips(id,arr,key); draw(); };
+}
+function draw(){
+  $("list").innerHTML = [
+    ["Мебель", WHAT[st.what]], ["Работа", WORK[st.work]], ["Ткань", FAB[st.fab]],
+    ["Фото", st.photos ? st.photos + " шт." : "пока нет"], ["Ответить", VIA[st.via]]
+  ].map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join("");
+}
+$("ph").addEventListener("change", e => {
+  const files = [...e.target.files].slice(0,3); st.photos = files.length;
+  $("thumbs").innerHTML = "";
+  files.forEach(f => { const img = document.createElement("img"); img.alt = "Фото мебели"; img.src = URL.createObjectURL(f); $("thumbs").appendChild(img); });
+  draw();
+});
+$("agree").addEventListener("change", e => { $("send").disabled = !e.target.checked; });
+$("req").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, v = n => (f[n].value || "").trim() || "не указано";
+  $("tgtext").textContent = [
+    "🛋️ Заявка на перетяжку с сайта",
+    "Имя: " + v("name"),
+    "Телефон: " + v("phone"),
+    "Мебель: " + WHAT[st.what],
+    "Работа: " + WORK[st.work],
+    "Ткань: " + FAB[st.fab],
+    "Фото: " + (st.photos ? st.photos + " шт. (пришли бы вместе с заявкой)" : "нет"),
+    "Ответить через: " + VIA[st.via]
+  ].join("\n");
+  $("tg").style.display = "block";
+  $("tg").scrollIntoView({behavior:"smooth", block:"center"});
+});
+chips("work", WORK, "work"); chips("fab", FAB, "fab"); chips("via", VIA, "via"); draw();
+</script>
+</body>
+</html>

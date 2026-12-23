@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Кабинет оптовика: заказ из Excel | демо-набросок</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2430;--mut:#5e6878;--line:#e1e6ee;--acc:#2563eb;--acc-d:#1d4ed8;--ok:#15803d;--okbg:#e9f7ee;--warn:#b45309;--warnbg:#fff4e5;--err:#b91c1c;--errbg:#fdecec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.demo{background:#1d2430;color:#e8edf5;font-size:13px;text-align:center;padding:7px 14px}
+.wrap{max-width:1150px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:22px;margin:0}
+h2{font-size:17px;margin:0 0 10px}
+.who{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+select,button,input{font:inherit}
+select{padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+.grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+.grid>*{min-width:0}
+select{max-width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.drop{border:2px dashed #b9c4d6;border-radius:12px;padding:22px 12px;text-align:center;color:var(--mut);cursor:pointer}
+.drop.hover{border-color:var(--acc);background:#eef3ff}
+.btn{display:inline-block;border:0;border-radius:9px;padding:9px 14px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--acc-d)}
+.btn.sec{background:#eef2f8;color:var(--ink)}
+.btn.small{padding:5px 9px;font-size:13px}
+.btn:disabled{background:#c7cfdb;cursor:not-allowed}
+.list{margin:10px 0 0;padding:0;list-style:none}
+.list li{padding:8px 10px;border-radius:9px;margin:6px 0;font-size:14px}
+.list .w{background:var(--warnbg);color:var(--warn)}
+.list .e{background:var(--errbg);color:var(--err)}
+.list .o{background:var(--okbg);color:var(--ok)}
+.list .act{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:12px;color:var(--mut);font-weight:600;background:#f8fafc;position:sticky;top:0}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.bad td{background:var(--errbg)}
+tr.warn td{background:var(--warnbg)}
+.tablewrap{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.qty{width:64px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;text-align:right}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.sum{font-size:18px;font-weight:700}
+.badge{display:inline-block;font-size:12px;border-radius:6px;padding:1px 7px;background:#eef2f8;color:var(--mut)}
+.deal{margin-top:12px;background:#0f172a;color:#dbe7ff;border-radius:12px;padding:12px 14px;font-size:14px;white-space:pre-line;display:none}
+.deal b{color:#93c5fd}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.hist{font-size:14px}
+.hist li{display:flex;justify-content:space-between;gap:8px;align-items:center}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.who{width:100%}.who select{flex:1;min-width:0}th,td{padding:6px 5px;font-size:13px}}
+@media print{
+ body{background:#fff}.demo,header .who,.grid>.card:first-child,.tot .acts,.deal,.note,.noprint,input.qty{display:none!important}
+ .grid{display:block}.card{border:0;padding:0}.tablewrap{max-height:none;overflow:visible;border:0}
+ .kp-head{display:block!important}.qprint{display:inline!important}
+}
+.kp-head{display:none;margin-bottom:12px}
+.qprint{display:none}
+</style>
+</head>
+<body>
+<div class="demo">Демо-набросок для задания «Личный кабинет оптовика с заказом из Excel». Данные условные, из вашего файла 01.xlsx. Битрикс24 здесь показан имитацией.</div>
+<div class="wrap">
+<header>
+ <h1>Кабинет оптовика</h1>
+ <div class="who">Вы вошли как
+  <select id="buyer" aria-label="Покупатель">
+   <option value="A">Покупатель А (договорные цены А)</option>
+   <option value="B">Покупатель Б (договорные цены Б)</option>
+  </select>
+ </div>
+</header>
+
+<div class="grid">
+ <div class="card">
+  <h2>1. Загрузите заказ</h2>
+  <div class="drop" id="drop" tabindex="0">Перетащите Excel сюда<br>или нажмите, чтобы выбрать файл<br><span class="badge">столбцы: Артикул, Количество</span></div>
+  <input type="file" id="file" accept=".xlsx,.xls,.csv" hidden>
+  <p style="text-align:center;margin:10px 0"><button class="btn sec" id="sample">Загрузить пример из вашего файла</button></p>
+  <h2 style="margin-top:16px">2. Проверка</h2>
+  <ul class="list" id="issues"><li class="o">Загрузите файл, и проверка появится здесь.</li></ul>
+  <h2 style="margin-top:16px">Прошлые заказы</h2>
+  <ul class="list hist" id="hist"><li class="o">Пока нет подтверждённых заказов.</li></ul>
+ </div>
+
+ <div class="card">
+  <div class="kp-head"><h2>Коммерческое предложение</h2><div id="kpmeta"></div></div>
+  <h2 class="noprint">3. Ваш заказ</h2>
+  <div class="tablewrap">
+   <table>
+    <thead><tr><th>Стр.</th><th>Артикул</th><th class="num">Кол-во</th><th class="num">На складе</th><th class="num">Ваша цена</th><th class="num">Сумма</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="6" style="color:var(--mut)">Здесь появятся строки заказа.</td></tr></tbody>
+   </table>
+  </div>
+  <div class="tot">
+   <div><div class="sum" id="sum">0 ₽</div><div class="note" id="cnt" style="margin:0">0 позиций</div></div>
+   <div class="acts" style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn sec" id="pdf" disabled>Скачать КП (PDF)</button>
+    <button class="btn" id="confirm" disabled>Подтвердить заказ</button>
+   </div>
+  </div>
+  <div class="deal" id="deal" aria-live="polite"></div>
+  <p class="note">Цены и остатки в демо из листа «выгрузка» вашего файла. Каждый покупатель видит только свои цены: переключите покупателя вверху и обновите проверку. В рабочей версии вход только по приглашению, цены и остатки приходят выгрузкой, затем через API учётной системы.</p>
+ </div>
+</div>
+</div>
+
+<script>
+// ===== выгрузка склада и цен (лист 2 файла 01.xlsx) =====
+const STOCK = {}; // art -> {ost, A, B}
+for (let i = 1; i <= 27; i++) { const a = 'K-' + String(i).padStart(3,'0'); STOCK[a] = { ost: 20, A: 500 + 25*i, B: 550 + 25*i }; }
+STOCK['K-028'] = { ost: 4, A: 1200, B: 1250 };
+// ===== пример заказа покупателя А (лист 1) =====
+const SAMPLE = [];
+for (let i = 1; i <= 27; i++) SAMPLE.push(['K-' + String(i).padStart(3,'0'), [2,3,4,5,1][(i-1)%5]]);
+SAMPLE.push(['K-003', 2], ['K-999', 1], ['K-028', 12]);
+
+let lines = [];        // {pos, art, qty, merged:false, removed:false}
+let resolved = {};     // pos -> 'merged'|'removed'|'limited'
+const hist = [];
+let submitting = false, lastKey = null;
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => n.toLocaleString('ru-RU') + ' ₽';
+const buyer = () => $('buyer').value;
+
+function load(rows) {
+  lines = rows.map((r, i) => ({ pos: i + 1, art: String(r[0]).trim().toUpperCase(), qty: Math.max(0, parseInt(r[1], 10) || 0) }));
+  resolved = {}; lastKey = null; $('deal').style.display = 'none';
+  render();
+}
+function problems() {
+  const out = [], seen = {};
+  for (const l of lines) {
+    if (l.removed) continue;
+    if (!STOCK[l.art]) { out.push({ t: 'e', pos: l.pos, kind: 'unknown', text: `Строка ${l.pos}: артикул ${l.art} не найден в каталоге.` }); continue; }
+    if (seen[l.art] && !l.merged) { const f = seen[l.art]; out.push({ t: 'w', pos: l.pos, first: f.pos, kind: 'dup', text: `Строка ${l.pos}: ${l.art} уже есть в строке ${f.pos}. Объединить до ${f.qty + l.qty} шт.?` }); continue; }
+    seen[l.art] = l;
+  }
+  const tot = {};
+  for (const l of lines) if (!l.removed && !l.merged && STOCK[l.art]) tot[l.art] = (tot[l.art] || 0) + l.qty;
+  for (const l of lines) {
+    if (l.removed || l.merged || !STOCK[l.art]) continue;
+    const s = STOCK[l.art].ost;
+    if (l.qty > s && !out.find(p => p.kind === 'dup' && lines.find(x => x.pos === p.pos).art === l.art))
+      out.push({ t: 'w', pos: l.pos, kind: 'short', text: `Строка ${l.pos}: ${l.art} запрошено ${l.qty}, доступно ${s}. Изменить на ${s} шт.?`, avail: s });
+  }
+  return out.sort((a, b) => a.pos - b.pos);
+}
+function render() {
+  const P = problems(), b = buyer();
+  const ul = $('issues'); ul.innerHTML = '';
+  if (!lines.length) ul.innerHTML = '<li class="o">Загрузите файл, и проверка появится здесь.</li>';
+  else if (!P.length) ul.innerHTML = '<li class="o">✅ Ошибок нет. Заказ можно подтвердить.</li>';
+  for (const p of P) {
+    const li = document.createElement('li'); li.className = p.t; li.textContent = p.text;
+    const act = document.createElement('div'); act.className = 'act';
+    if (p.kind === 'dup') act.append(btn('Объединить', () => { const a = lines.find(x => x.pos === p.first), d = lines.find(x => x.pos === p.pos); a.qty += d.qty; d.merged = true; render(); }));
+    if (p.kind === 'unknown') act.append(btn('Удалить строку', () => { lines.find(x => x.pos === p.pos).removed = true; render(); }), btn('Исправить артикул', () => { const v = prompt('Верный артикул:', ''); if (v) { lines.find(x => x.pos === p.pos).art = v.trim().toUpperCase(); render(); } }));
+    if (p.kind === 'short') act.append(btn(`Поставить ${p.avail} шт.`, () => { lines.find(x => x.pos === p.pos).qty = p.avail; render(); }));
+    li.append(act); ul.append(li);
+  }
+  const tb = $('rows'); tb.innerHTML = ''; let sum = 0, n = 0;
+  const badPos = new Set(P.filter(p => p.t === 'e').map(p => p.pos)), warnPos = new Set(P.filter(p => p.t === 'w').map(p => p.pos));
+  for (const l of lines) {
+    if (l.removed || l.merged) continue;
+    const s = STOCK[l.art], price = s ? s[b] : null, line = s ? price * l.qty : 0;
+    if (s) { sum += line; n++; }
+    const tr = document.createElement('tr'); if (badPos.has(l.pos)) tr.className = 'bad'; else if (warnPos.has(l.pos)) tr.className = 'warn';
+    tr.innerHTML = `<td>${l.pos}</td><td>${esc(l.art)}</td><td class="num"><input class="qty" type="number" min="0" value="${l.qty}" aria-label="Количество ${esc(l.art)}"><span class="qprint">${l.qty}</span></td><td class="num">${s ? s.ost : '—'}</td><td class="num">${s ? fmt(price) : '—'}</td><td class="num">${s ? fmt(line) : '—'}</td>`;
+    tr.querySelector('input').addEventListener('change', (e) => { l.qty = Math.max(0, parseInt(e.target.value, 10) || 0); render(); });
+    tb.append(tr);
+  }
+  if (!lines.length) tb.innerHTML = '<tr><td colspan="6" style="color:var(--mut)">Здесь появятся строки заказа.</td></tr>';
+  $('sum').textContent = fmt(sum); $('cnt').textContent = n + ' позиций';
+  $('confirm').disabled = !lines.length || P.length > 0;
+  $('pdf').disabled = !lines.length || P.length > 0;
+  $('confirm').title = P.length ? 'Сначала исправьте строки в блоке «Проверка»' : '';
+}
+function btn(t, f) { const b = document.createElement('button'); b.className = 'btn small sec'; b.textContent = t; b.onclick = f; return b; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+// ===== загрузка файла =====
+function readFile(f) {
+  const r = new FileReader();
+  r.onload = (e) => {
+    try {
+      const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const all = XLSX.utils.sheet_to_json(ws, { header: 1, blank: false });
+      const rows = all.filter(r => r && /^[A-Za-zА-Яа-я]-?\d+/.test(String(r[0] || '').trim()) && r[1] !== undefined);
+      if (!rows.length) { alert('Не нашёл строк с артикулом и количеством. Ожидаются столбцы: Артикул, Количество.'); return; }
+      load(rows);
+    } catch (err) { alert('Не удалось прочитать файл. Сохраните его как .xlsx и попробуйте снова.'); }
+  };
+  r.readAsArrayBuffer(f);
+}
+const drop = $('drop');
+drop.onclick = () => $('file').click();
+drop.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } };
+$('file').onchange = (e) => e.target.files[0] && readFile(e.target.files[0]);
+drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('hover'); };
+drop.ondragleave = () => drop.classList.remove('hover');
+drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('hover'); e.dataTransfer.files[0] && readFile(e.dataTransfer.files[0]); };
+$('sample').onclick = () => load(SAMPLE);
+$('buyer').onchange = () => { lastKey = null; $('deal').style.display = 'none'; render(); renderHist(); };
+
+// ===== подтверждение: двойной клик = одна сделка =====
+let dealNo = 1040;
+$('confirm').addEventListener('click', () => {
+  const items = lines.filter(l => !l.removed && !l.merged && STOCK[l.art]).map(l => l.art + ':' + l.qty).join(',');
+  const key = buyer() + '|' + items;                 // ключ идемпотентности: тот же заказ не создаст вторую сделку
+  if (submitting || key === lastKey) { flashDeal('Этот заказ уже отправлен. Повторное нажатие не создаёт вторую сделку.'); return; }
+  submitting = true; $('confirm').disabled = true; $('confirm').textContent = 'Отправляю…';
+  setTimeout(() => {
+    dealNo++; lastKey = key; submitting = false; $('confirm').textContent = 'Подтвердить заказ';
+    const snap = lines.filter(l => !l.removed && !l.merged && STOCK[l.art]).map(l => ({ art: l.art, qty: l.qty }));
+    const sum = snap.reduce((a, l) => a + STOCK[l.art][buyer()] * l.qty, 0);
+    hist.unshift({ no: dealNo, buyer: buyer(), items: snap, sum, date: new Date() });
+    $('deal').innerHTML = `<b>Имитация Битрикс24: сделка №${dealNo} создана</b>\nВоронка: «Оптовые заказы»\nКлиент: Покупатель ${buyer()}\nПозиций: ${snap.length}, сумма: ${fmt(sum)}\nКлюч заказа сохранён: повторное нажатие не создаст дубль.`;
+    $('deal').style.display = 'block'; renderHist(); render();
+  }, 700);
+});
+function flashDeal(t) { const d = $('deal'); d.style.display = 'block'; d.innerHTML = '<b>⚠️ ' + esc(t) + '</b>'; }
+function renderHist() {
+  const ul = $('hist'); ul.innerHTML = '';
+  const mine = hist.filter(h => h.buyer === buyer());
+  if (!mine.length) { ul.innerHTML = '<li class="o">Пока нет подтверждённых заказов.</li>'; return; }
+  for (const h of mine) {
+    const li = document.createElement('li'); li.className = 'o';
+    li.innerHTML = `<span>№${h.no} · ${h.items.length} поз. · ${fmt(h.sum)}</span>`;
+    li.append(btn('Повторить', () => { load(h.items.map(i => [i.art, i.qty])); flashDeal('Заказ повторён. Цены и остатки пересчитаны по текущей выгрузке.'); }));
+    ul.append(li);
+  }
+}
+// ===== КП в PDF: печать страницы с отдельной вёрсткой =====
+$('pdf').onclick = () => {
+  $('kpmeta').textContent = `Покупатель ${buyer()} · ${new Date().toLocaleDateString('ru-RU')} · цены по договору, действительны на дату выгрузки`;
+  window.print();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Метры Штор в Краснодаре | демо-набросок</title>
+<meta name="description" content="Демо-набросок сайта для салона «Метры Штор»: ткани и цены из карточки 2ГИС, калькулятор штор и тюля, заявка на замер в Telegram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6f0;--bg2:#f2ebe1;--card:#ffffff;--line:#e4d9ca;
+  --ink:#2b2420;--mut:#7a6c60;--acc:#7a3b3b;--acc2:#a9825a;--ok:#4c7a52;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,-apple-system,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.demo{background:var(--acc);color:#fff;font-size:14px;padding:8px 16px;text-align:center}
+header.top{position:sticky;top:0;z-index:5;background:rgba(250,246,240,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.logo{font:700 26px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.02em}
+.logo small{display:block;font:600 10px Manrope,sans-serif;letter-spacing:.18em;color:var(--mut);margin-top:3px}
+nav a{color:var(--mut);text-decoration:none;margin-left:20px;font-size:14px}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:13px 24px;font:700 15px Manrope,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero h1{font-size:clamp(40px,6vw,68px);margin:0 0 18px}
+.hero h1 em{font-style:italic;color:var(--acc)}
+.hero p.lead{color:var(--mut);font-size:18px;margin:0 0 26px;max-width:540px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .pic{border-radius:220px 220px 18px 18px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 24px 60px rgba(43,36,32,.18)}
+.hero .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.promo{display:inline-flex;gap:10px;align-items:center;margin-top:26px;background:var(--card);border:1px dashed var(--acc2);border-radius:14px;padding:10px 14px;font-size:14px}
+.promo b{color:var(--acc)}
+.facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px;color:var(--mut);font-size:14px}
+.facts b{display:block;color:var(--ink);font-size:20px}
+section{padding:64px 0}
+section.alt{background:var(--bg2)}
+h2{font-size:clamp(32px,4.4vw,46px);margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 30px;max-width:680px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.c img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.c div{padding:14px 16px 16px}
+.c b{display:block;font:700 22px "Cormorant Garamond",Georgia,serif}
+.c span{color:var(--mut);font-size:14px}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin-top:28px}
+.pr{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--line);padding:8px 0}
+.pr span{color:var(--mut)}
+.pr b{white-space:nowrap}
+.calc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.row{margin-bottom:18px}
+.row label.t{display:block;font-weight:700;margin-bottom:8px}
+.row small{display:block;color:var(--mut);font-size:13px;margin-top:6px}
+.num{display:flex;align-items:center;gap:10px}
+.num input[type=range]{flex:1;accent-color:var(--acc)}
+.num output{min-width:74px;text-align:right;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font:600 14px Manrope,sans-serif;cursor:pointer}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font:700 18px Manrope;cursor:pointer;color:var(--ink)}
+.step b{min-width:28px;text-align:center;font-size:18px}
+.sum{position:sticky;top:78px}
+.sum h3{font-size:28px;margin:0 0 12px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px dashed var(--line);font-size:14px}
+.ln span{color:var(--mut)}
+.ln.disc b{color:var(--ok)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 8px;padding-top:12px;border-top:1px solid var(--ink)}
+.total b{font:700 34px "Cormorant Garamond",Georgia,serif}
+.note{font-size:12px;color:var(--mut);margin:0 0 14px}
+.sum .btn{width:100%}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.rev .st{color:var(--acc2);letter-spacing:2px}
+.rev p{margin:8px 0 10px;font-size:15px}
+.rev small{color:var(--mut)}
+form.req{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px}
+form.req .full{grid-column:1/-1}
+form.req input:not([type=checkbox]),form.req textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--ink);font:15px Manrope,sans-serif}
+form.req textarea{min-height:90px;resize:vertical}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut)}
+.agree input{width:18px;height:18px;margin-top:2px;accent-color:var(--acc);flex:none}
+.tg{display:none;max-width:460px;margin-top:22px;background:#17212b;color:#f3f4f6;border-radius:14px;padding:14px 16px;font-size:14px;white-space:pre-wrap}
+.tg .h{color:#6ab3f3;font-weight:700;margin-bottom:6px;white-space:normal}
+.contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.contacts div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.contacts b{display:block;margin-bottom:4px}
+.contacts span{color:var(--mut);font-size:14px}
+footer{padding:28px 0 40px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+footer p{margin:6px 0}
+@media (max-width:860px){
+  nav{display:none}
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:32px}
+  header.top .btn{padding:10px 16px;font-size:14px}
+  .logo small{display:none}
+  .hero .pic{aspect-ratio:1/1;border-radius:160px 160px 18px 18px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prices,.calc,.revs,.contacts,form.req{grid-template-columns:minmax(0,1fr)}
+  .sum{position:static}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Демо-набросок для салона «Метры Штор». Это не официальный сайт. Цены взяты из карточки 2ГИС (обновлено 14.08.2026) и не являются офертой.</div>
+
+<header class="top"><div class="wrap">
+  <div class="logo">Метры Штор<small>ШТОРЫ · ТЮЛЬ · ПОШИВ · КРАСНОДАР</small></div>
+  <nav><a href="#tkani">Ткани и цены</a><a href="#calc">Калькулятор</a><a href="#otzyvy">Отзывы</a><a href="#zamer">Замер</a></nav>
+  <a class="btn" href="#zamer">Замер</a>
+</div></header>
+
+<div class="wrap hero">
+  <div>
+    <h1>Шторы и тюль на заказ в Краснодаре <em>под ключ</em></h1>
+    <p class="lead">Подберём ткань, приедем на замер, сошьём и повесим. Посчитайте примерную стоимость для своего окна прямо здесь, за минуту.</p>
+    <div class="cta"><a class="btn" href="#calc">Посчитать шторы</a><a class="btn ghost" href="#zamer">Записаться на замер</a></div>
+    <div class="promo">🎁 <span>При оформлении <b>двух окон</b> скидка <b>10% на ткани</b></span></div>
+    <div class="facts"><div><b>5,0 ★</b>72 оценки в 2ГИС</div><div><b>Турция</b>ткани в наличии и под заказ</div><div><b>от 350 ₽</b>за метр тюля</div></div>
+  </div>
+  <div class="pic"><img src="img/hero.jpg" alt="Светлая гостиная со шторами"></div>
+</div>
+
+<section class="alt" id="tkani"><div class="wrap">
+  <h2>Ткани и цены</h2>
+  <p class="sub">Цены за погонный метр. Высота ткани 2,8–3 м, тюль с утяжелителем внизу.</p>
+  <div class="cards">
+    <div class="c"><img src="img/shtory.jpg" alt="Бархатные шторы" loading="lazy"><div><b>Шторы</b><span>бархат, канвас, портьерные ткани</span></div></div>
+    <div class="c"><img src="img/tyul.jpg" alt="Лёгкий тюль на окне" loading="lazy"><div><b>Тюль</b><span>вуаль, грек сетка, жаккард</span></div></div>
+    <div class="c"><img src="img/tkani.jpg" alt="Образцы тканей" loading="lazy"><div><b>Выбор ткани</b><span>в салоне и на замере</span></div></div>
+    <div class="c"><img src="img/poshiv.jpg" alt="Пошив на швейной машине" loading="lazy"><div><b>Пошив</b><span>от 100 ₽ за метр строчки</span></div></div>
+  </div>
+  <div class="prices">
+    <div class="pr"><span>Канвас</span><b>900 ₽</b></div>
+    <div class="pr"><span>Вуаль</span><b>390 ₽</b></div>
+    <div class="pr"><span>Портьерная ткань «тропики»</span><b>950 ₽</b></div>
+    <div class="pr"><span>Тюль сетка жаккард</span><b>400 ₽</b></div>
+    <div class="pr"><span>Бархат с патиной</span><b>1 300 ₽</b></div>
+    <div class="pr"><span>Грек сетка</span><b>350 ₽</b></div>
+    <div class="pr"><span>Бархат с теснением</span><b>2 100 ₽</b></div>
+    <div class="pr"><span>Римские шторы</span><b>1 500 ₽</b></div>
+    <div class="pr"><span>Индивидуальный пошив</span><b>от 100 ₽ / м строчки</b></div>
+    <div class="pr"><span>Магнитные подхваты</span><b>240 ₽ / шт</b></div>
+  </div>
+  <p class="note" style="margin-top:14px">Фото на этой странице свободные, для примера. Это не работы салона.</p>
+</div></section>
+
+<section id="calc"><div class="wrap">
+  <h2>Калькулятор штор</h2>
+  <p class="sub">Укажите ширину карниза и выберите ткани. Точную цену назовём после замера.</p>
+  <div class="calc">
+    <div class="panel">
+      <div class="row">
+        <label class="t" for="w">Ширина карниза</label>
+        <div class="num"><input type="range" id="w" min="1" max="6" step="0.1" value="3"><output id="wOut">3,0 м</output></div>
+      </div>
+      <div class="row">
+        <label class="t">Шторы</label>
+        <div class="chips" id="curt"></div>
+      </div>
+      <div class="row">
+        <label class="t">Тюль</label>
+        <div class="chips" id="tul"></div>
+      </div>
+      <div class="row">
+        <label class="t">Пышность складок</label>
+        <div class="chips" id="fold"></div>
+        <small>Сколько ткани идёт на 1 метр карниза. ×2 — самый частый выбор.</small>
+      </div>
+      <div class="row" style="display:flex;gap:28px;flex-wrap:wrap;margin-bottom:0">
+        <div><label class="t">Окон такого размера</label><div class="step"><button type="button" data-s="win" data-d="-1">−</button><b id="win">1</b><button type="button" data-s="win" data-d="1">+</button></div></div>
+        <div><label class="t">Магнитные подхваты</label><div class="step"><button type="button" data-s="hk" data-d="-1">−</button><b id="hk">0</b><button type="button" data-s="hk" data-d="1">+</button></div></div>
+      </div>
+    </div>
+    <aside class="panel sum">
+      <h3>Примерный расчёт</h3>
+      <div id="lines"></div>
+      <div class="total"><span>Итого</span><b id="total">0 ₽</b></div>
+      <p class="note">Ткань считается по ценам салона. Пошив оценён примерно: верх и низ полотна по 100 ₽ за метр строчки. Точную сумму назовём на замере.</p>
+      <a class="btn" id="toForm" href="#zamer">Записаться на замер с этим расчётом</a>
+    </aside>
+  </div>
+</div></section>
+
+<section class="alt" id="otzyvy"><div class="wrap">
+  <h2>Что пишут клиенты</h2>
+  <p class="sub">Фрагменты открытых отзывов о «Метрах Штор» в 2ГИС.</p>
+  <div class="revs">
+    <div class="rev"><div class="st">★★★★★</div><p>«Сделали замеры, помогли подобрать ткани, установили карнизы и повесили шторы! Довольно быстро всё отшили, результатом очень довольна!»</p><small>отзыв в 2ГИС</small></div>
+    <div class="rev"><div class="st">★★★★★</div><p>«Выбирали из множества магазинов в округе, узнавали на Авито, но всё было не то… Пока не зашли в „Метры Штор“».</p><small>Александра, 2ГИС</small></div>
+    <div class="rev"><div class="st">★★★★★</div><p>«Отличный салон штор. Широкий ассортимент. Выезд на дом. Заказ выполнили в срок».</p><small>отзыв в 2ГИС</small></div>
+  </div>
+</div></section>
+
+<section id="zamer"><div class="wrap">
+  <h2>Запись на замер</h2>
+  <p class="sub">Заявка вместе с расчётом сразу приходит в Telegram салона. В демо ничего не отправляется: ниже показано, как выглядело бы сообщение.</p>
+  <form class="req" id="req" novalidate>
+    <input name="name" placeholder="Ваше имя" autocomplete="off">
+    <input name="phone" placeholder="Телефон" inputmode="tel" autocomplete="off">
+    <input class="full" name="addr" placeholder="Район или адрес для замера" autocomplete="off">
+    <textarea class="full" name="msg" id="msg" placeholder="Удобное время, пожелания по цвету"></textarea>
+    <label class="agree full"><input type="checkbox" id="agree"> Согласен на обработку персональных данных для ответа на заявку (в настоящем сайте здесь будет ссылка на политику конфиденциальности).</label>
+    <div class="full"><button class="btn" id="send" type="submit" disabled>Отправить заявку</button></div>
+  </form>
+  <div class="tg" id="tg"><div class="h">Так заявка пришла бы салону в Telegram</div><div id="tgtext"></div></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Контакты</h2>
+  <div class="contacts">
+    <div><b>Салон</b><span>Краснодар, Командорская ул., 6, 1 этаж</span></div>
+    <div><b>Связь</b><span>WhatsApp, Telegram и канал в MAX. В настоящем сайте здесь будут кнопки и телефон.</span></div>
+    <div><b>Режим работы</b><span>Уточняется у салона</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>Демо-набросок.</b> Сделан Андреем как пример сайта для «Метров Штор», без заказа и без участия салона. Цены и отзывы взяты из открытой карточки 2ГИС.</p>
+  <p>Фото (Flickr): DesignFolly.com, lars hammar, rsuehle (CC BY-SA 2.0); Peggy2012CREATIVELENZ, tsuacctnt (CC BY 2.0).</p>
+  <p>В настоящем сайте: фото Ваших работ, весь каталог тканей, точный режим работы, кнопки мессенджеров, политика конфиденциальности и реальная отправка заявок.</p>
+</div></footer>
+
+<script>
+const CURT = [["Без штор",0],["Канвас",900],["Тропики",950],["Бархат с патиной",1300],["Бархат с теснением",2100]];
+const TUL  = [["Без тюля",0],["Грек сетка",350],["Вуаль",390],["Сетка жаккард",400]];
+const FOLD = [["×1,5",1.5],["×2",2],["×2,5",2.5],["×3",3]];
+const STITCH = 100, HOOK = 240;
+const st = {w:3, c:1, t:2, f:1, win:1, hk:0};
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString("ru-RU").replace(/ /g," ") + " ₽";
+const m1 = n => n.toFixed(1).replace(".", ",");
+
+function chips(id, arr, key){
+  $(id).innerHTML = arr.map((x,i)=>`<button type="button" class="chip${st[key]===i?" on":""}" data-i="${i}">${x[0]}${x[1]&&id!=="fold"?" · "+x[1]+" ₽":""}</button>`).join("");
+  $(id).onclick = e => { const b=e.target.closest(".chip"); if(!b) return; st[key]=+b.dataset.i; chips(id,arr,key); calc(); };
+}
+function calc(){
+  const fold = FOLD[st.f][1], len = Math.ceil(st.w*fold*10)/10;
+  const [cn,cp] = CURT[st.c], [tn,tp] = TUL[st.t];
+  const rows = []; let fabric = 0, sew = 0;
+  if(cp){ fabric += len*cp*st.win; sew += 2*len*STITCH*st.win; rows.push([`Шторы: ${cn}, ${m1(len)} м × ${st.win}`, len*cp*st.win]); }
+  if(tp){ fabric += len*tp*st.win; sew += 2*len*STITCH*st.win; rows.push([`Тюль: ${tn}, ${m1(len)} м × ${st.win}`, len*tp*st.win]); }
+  const disc = st.win>=2 ? fabric*0.10 : 0;
+  if(disc) rows.push(["Скидка 10% на ткани (2+ окна)", -disc, "disc"]);
+  if(sew) rows.push(["Пошив, примерно", sew]);
+  if(st.hk) rows.push([`Магнитные подхваты × ${st.hk}`, st.hk*HOOK]);
+  const total = fabric - disc + sew + st.hk*HOOK;
+  $("lines").innerHTML = rows.length ? rows.map(r=>`<div class="ln${r[2]?" "+r[2]:""}"><span>${r[0]}</span><b>${r[1]<0?"− "+fmt(-r[1]):fmt(r[1])}</b></div>`).join("")
+    : `<div class="ln"><span>Выберите шторы или тюль</span><b></b></div>`;
+  $("total").textContent = (total ? "≈ " : "") + fmt(total);
+  st.summary = rows.map(r=>r[0]).join("; ");
+  st.total = total;
+}
+$("w").addEventListener("input", e => { st.w = +e.target.value; $("wOut").textContent = m1(st.w) + " м"; calc(); });
+document.querySelectorAll(".step button").forEach(b => b.addEventListener("click", () => {
+  const k=b.dataset.s, min = k==="win"?1:0, max = k==="win"?10:20;
+  st[k] = Math.min(max, Math.max(min, st[k] + +b.dataset.d)); $(k).textContent = st[k]; calc();
+}));
+$("toForm").addEventListener("click", () => {
+  $("msg").value = `Карниз ${m1(st.w)} м, складки ${FOLD[st.f][0]}. ${st.summary || ""}`.trim();
+});
+$("agree").addEventListener("change", e => { $("send").disabled = !e.target.checked; });
+$("req").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, v = n => (f[n].value || "").trim() || "не указано";
+  $("tgtext").textContent = [
+    "🪟 Заявка на замер с сайта",
+    "Имя: " + v("name"),
+    "Телефон: " + v("phone"),
+    "Адрес: " + v("addr"),
+    "Расчёт: карниз " + m1(st.w) + " м, складки " + FOLD[st.f][0] + ", окон: " + st.win,
+    (st.summary ? "Состав: " + st.summary : "Состав: не выбран"),
+    "Сумма на сайте: " + (st.total ? "≈ " + fmt(st.total) : "нет"),
+    "Комментарий: " + v("msg")
+  ].join("\n");
+  $("tg").style.display = "block";
+  $("tg").scrollIntoView({behavior:"smooth", block:"center"});
+});
+chips("curt", CURT, "c"); chips("tul", TUL, "t"); chips("fold", FOLD, "f"); calc();
+</script>
+</body>
+</html>

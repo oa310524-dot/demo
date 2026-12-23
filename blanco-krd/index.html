@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Детейлинг-центр Blanco в Краснодаре | демо-набросок</title>
+<meta name="description" content="Демо-набросок сайта для детейлинг-центра Blanco: услуги, цены из карточки 2ГИС, калькулятор и заявка в Telegram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0f12;--bg2:#15181d;--card:#1b1f25;--line:#2a2f37;
+  --ink:#f3f4f6;--mut:#9aa3af;--acc:#e9edf2;--gold:#c9a86a;--ok:#3fbf7f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.demo{background:var(--gold);color:#1a1408;font-size:14px;padding:8px 16px;text-align:center;font-weight:600}
+header.top{position:sticky;top:0;z-index:5;background:rgba(13,15,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-weight:800;letter-spacing:.32em;font-size:18px}
+.logo small{display:block;letter-spacing:.12em;font-size:10px;color:var(--mut);font-weight:600}
+nav a{color:var(--mut);text-decoration:none;margin-left:20px;font-size:14px}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--acc);color:#0d0f12;border:0;border-radius:999px;padding:13px 24px;font:700 15px Manrope,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.hero{padding:96px 0 64px;background:linear-gradient(90deg,rgba(13,15,18,.96) 0%,rgba(13,15,18,.82) 45%,rgba(13,15,18,.35) 100%),url(img/hero.jpg) center/cover no-repeat}
+.hero h1{font-size:clamp(32px,5.4vw,58px);line-height:1.08;margin:0 0 18px;font-weight:800;max-width:780px}
+.hero h1 span{color:var(--gold)}
+.hero p.lead{color:var(--mut);font-size:18px;max-width:620px;margin:0 0 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:44px;max-width:760px}
+.fact{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.02)}
+.fact b{display:block;font-size:22px}
+.fact span{color:var(--mut);font-size:13px}
+section{padding:64px 0}
+section.alt{background:var(--bg2)}
+h2{font-size:clamp(26px,3.6vw,38px);margin:0 0 8px;font-weight:800}
+.sub{color:var(--mut);margin:0 0 32px;max-width:680px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.cat{background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:600 14px Manrope,sans-serif;cursor:pointer}
+.cat.on{background:var(--acc);color:#0d0f12;border-color:var(--acc)}
+.calc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.list{display:grid;gap:10px}
+.item{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .15s}
+.item:hover{border-color:#3b424d}
+.item.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.item input{width:20px;height:20px;accent-color:var(--gold);flex:none}
+.item .nm{flex:1;min-width:0}
+.item .nm b{display:block;font-weight:700}
+.item .nm small{color:var(--mut);font-size:13px}
+.item .pr{font-weight:800;white-space:nowrap}
+.sum{position:sticky;top:76px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.sum h3{margin:0 0 12px;font-size:18px}
+.sum label{display:block;font-size:13px;color:var(--mut);margin:12px 0 6px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{background:var(--bg2);color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:9px 4px;font:600 13px Manrope,sans-serif;cursor:pointer}
+.seg button.on{color:#0d0f12;background:var(--acc);border-color:var(--acc)}
+.chosen{margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mut);max-height:180px;overflow:auto}
+.chosen li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px dashed var(--line)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.total b{font-size:28px}
+.note{font-size:12px;color:var(--mut);margin:0 0 14px}
+.sum .btn{width:100%}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step:before{counter-increment:s;content:"0" counter(s);display:block;color:var(--gold);font-weight:800;font-size:22px;margin-bottom:8px}
+.step b{display:block;margin-bottom:4px}
+.step p{margin:0;color:var(--mut);font-size:14px}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.rev .st{color:var(--gold);letter-spacing:2px}
+.rev p{margin:8px 0 10px}
+.rev small{color:var(--mut)}
+form.req{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px}
+form.req .full{grid-column:1/-1}
+form.req input:not([type=checkbox]),form.req textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--ink);font:15px Manrope,sans-serif}
+form.req textarea{min-height:90px;resize:vertical}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut)}
+.agree input{width:18px;height:18px;margin-top:2px;accent-color:var(--gold);flex:none}
+.tg{display:none;max-width:460px;margin-top:22px;background:#17212b;border-radius:14px;padding:14px 16px;font-size:14px;white-space:pre-wrap;border:1px solid #2b5278}
+.tg .h{color:#6ab3f3;font-weight:700;margin-bottom:6px;white-space:normal}
+.contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.contacts div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.contacts b{display:block;margin-bottom:4px}
+.contacts span{color:var(--mut);font-size:14px}
+.dirs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.dir{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;border:1px solid var(--line);text-decoration:none}
+.dir img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.dir:hover img{transform:scale(1.05)}
+.dir div{position:absolute;inset:auto 0 0 0;padding:18px;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+.dir b{display:block;font-size:18px}
+.dir span{color:#d0d5dc;font-size:14px}
+.ph{font-size:12px;color:var(--mut);margin-top:12px}
+footer{padding:28px 0 40px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+footer p{margin:6px 0}
+@media (max-width:860px){
+  nav{display:none}
+  .calc{grid-template-columns:minmax(0,1fr)}
+  .sum{position:static}
+  .steps,.revs,.contacts{grid-template-columns:minmax(0,1fr)}
+  .dirs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dir{aspect-ratio:1/1}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  form.req{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Демо-набросок для детейлинг-центра Blanco. Это не официальный сайт. Цены взяты из карточки 2ГИС (обновлено 11.11.2026) и не являются офертой.</div>
+
+<header class="top"><div class="wrap">
+  <div class="logo">BLANCO<small>ДЕТЕЙЛИНГ · КРАСНОДАР</small></div>
+  <nav><a href="#calc">Цены и расчёт</a><a href="#steps">Как работаем</a><a href="#otzyvy">Отзывы</a><a href="#zayavka">Заявка</a></nav>
+  <a class="btn" href="#zayavka">Записаться</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Детейлинг-центр в Краснодаре <span>Blanco</span></h1>
+  <p class="lead">Химчистка салона, полировка и керамика, антигравийная плёнка, тонировка и перетяжка салона. Посчитайте примерную стоимость за минуту и оставьте заявку.</p>
+  <div class="cta"><a class="btn" href="#calc">Посчитать стоимость</a><a class="btn ghost" href="#zayavka">Оставить заявку</a></div>
+  <div class="facts">
+    <div class="fact"><b>5,0 ★</b><span>141 оценка в 2ГИС</span></div>
+    <div class="fact"><b>35 услуг</b><span>от мойки до полной оклейки</span></div>
+    <div class="fact"><b>ул. К. Симонова, 27/1</b><span>Прикубанский округ</span></div>
+  </div>
+</div></div>
+
+<section class="alt"><div class="wrap">
+  <h2>Что мы делаем</h2>
+  <p class="sub">Четыре главных направления. Нажмите, чтобы сразу перейти к ценам.</p>
+  <div class="dirs">
+    <a class="dir" href="#calc" data-cat="Химчистка и мойка"><img src="img/moika.jpg" alt="Мойка автомобиля пеной" loading="lazy"><div><b>Мойка и химчистка</b><span>от 2 500 ₽</span></div></a>
+    <a class="dir" href="#calc" data-cat="Полировка и защита"><img src="img/polirovka.jpg" alt="Блеск кузова после полировки" loading="lazy"><div><b>Полировка и керамика</b><span>от 1 000 ₽</span></div></a>
+    <a class="dir" href="#calc" data-cat="Антигравийная плёнка"><img src="img/plenka.jpg" alt="Глянцевый кузов автомобиля" loading="lazy"><div><b>Защитная плёнка</b><span>от 2 000 ₽</span></div></a>
+    <a class="dir" href="#calc" data-cat="Салон"><img src="img/salon.jpg" alt="Кожаный салон автомобиля" loading="lazy"><div><b>Салон</b><span>от 1 000 ₽</span></div></a>
+  </div>
+  <p class="ph">В демо стоят свободные фото для примера, это не работы Blanco. В настоящем сайте здесь будут Ваши фото «до и после».</p>
+</div></div></section>
+
+<section id="calc"><div class="wrap">
+  <h2>Цены и расчёт</h2>
+  <p class="sub">Отметьте нужные услуги, справа появится примерная сумма. Точную цену мастер называет после осмотра машины.</p>
+  <div class="cats" id="cats"></div>
+  <div class="calc">
+    <div class="list" id="list"></div>
+    <aside class="sum">
+      <h3>Ваш расчёт</h3>
+      <label>Класс автомобиля</label>
+      <div class="seg" id="cls">
+        <button type="button" class="on" data-v="Легковой">Легковой</button>
+        <button type="button" data-v="Кроссовер">Кроссовер</button>
+        <button type="button" data-v="Внедорожник">Внедорожник</button>
+      </div>
+      <ul class="chosen" id="chosen"><li><span>Пока ничего не выбрано</span></li></ul>
+      <div class="total"><span>Итого</span><b id="total">0 ₽</b></div>
+      <p class="note">Сумма считается по ценам «от» из прайса. Для кроссоверов и внедорожников цена обычно выше, её уточнит мастер.</p>
+      <a class="btn" id="toForm" href="#zayavka">Записаться с этим расчётом</a>
+    </aside>
+  </div>
+</div></section>
+
+<section class="alt" id="steps"><div class="wrap">
+  <h2>Как проходит работа</h2>
+  <p class="sub">Четыре понятных шага, без сюрпризов в цене.</p>
+  <div class="steps">
+    <div class="step"><b>Заявка</b><p>Вы выбираете услуги на сайте и оставляете телефон.</p></div>
+    <div class="step"><b>Осмотр и цена</b><p>Смотрим машину и называем точную стоимость до начала работ.</p></div>
+    <div class="step"><b>Работа</b><p>Делаем в согласованный срок.</p></div>
+    <div class="step"><b>Выдача</b><p>Показываем результат, Вы принимаете машину.</p></div>
+  </div>
+</div></section>
+
+<section id="otzyvy"><div class="wrap">
+  <h2>Что пишут клиенты</h2>
+  <p class="sub">Фрагменты открытых отзывов о Blanco в 2ГИС.</p>
+  <div class="revs">
+    <div class="rev"><div class="st">★★★★★</div><p>«Пригнал машину на комплексную химчистку и полировку кузова. Ребята отработали на совесть, салон вымыли до блеска, все пятна вывели».</p><small>Фёдор, 2ГИС, март 2026</small></div>
+    <div class="rev"><div class="st">★★★★★</div><p>«Всё прошло гладко, без лишних вопросов и ожиданий».</p><small>Богдан, 2ГИС, апрель 2026</small></div>
+    <div class="rev"><div class="st">★★★★★</div><p>«Обратился по рекомендации, остался доволен подходом. Всё чётко, без лишних ожиданий».</p><small>Григорий, 2ГИС, март 2026</small></div>
+  </div>
+</div></section>
+
+<section class="alt" id="zayavka"><div class="wrap">
+  <h2>Заявка на детейлинг</h2>
+  <p class="sub">Заявка вместе с расчётом сразу приходит владельцу в Telegram. В демо ничего не отправляется: ниже просто показано, как выглядело бы сообщение.</p>
+  <form class="req" id="req" novalidate>
+    <input name="name" placeholder="Ваше имя" autocomplete="off">
+    <input name="phone" placeholder="Телефон" inputmode="tel" autocomplete="off">
+    <input class="full" name="car" placeholder="Марка и модель машины" autocomplete="off">
+    <textarea class="full" name="msg" id="msg" placeholder="Комментарий или удобное время"></textarea>
+    <label class="agree full"><input type="checkbox" id="agree"> Согласен на обработку персональных данных для ответа на заявку (в настоящем сайте здесь будет ссылка на политику конфиденциальности).</label>
+    <div class="full"><button class="btn" id="send" type="submit" disabled>Отправить заявку</button></div>
+  </form>
+  <div class="tg" id="tg"><div class="h">Так заявка пришла бы владельцу в Telegram</div><div id="tgtext"></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Контакты</h2>
+  <div class="contacts">
+    <div><b>Адрес</b><span>Краснодар, ул. им. Константина Симонова, 27/1, 1 этаж</span></div>
+    <div><b>Связь</b><span>WhatsApp и Telegram. В настоящем сайте здесь будут кнопки и телефон.</span></div>
+    <div><b>Режим работы</b><span>Уточняется у владельца</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>Демо-набросок.</b> Сделан Андреем как пример сайта для Blanco, без заказа и без участия владельца. Тексты, цены и отзывы взяты из открытой карточки 2ГИС.</p>
+  <p>Фото (Flickr, лицензия CC BY 2.0): ornello_pics, bark, jenny downing, Steve Snodgrass, Bryn Pinzgauer.</p>
+  <p>В настоящем сайте: фото работ «до и после», точный режим работы, кнопки WhatsApp и Telegram, политика конфиденциальности и реальная отправка заявок в Telegram.</p>
+</div></footer>
+
+<script>
+const P = {
+  "Химчистка и мойка": [
+    ["Химчистка салона",9000],["Экспресс-химчистка салона",7000],["Детейлинг-мойка",2500],
+    ["Трёхфазная мойка",2500],["Мойка двигателя",3000],["Предпродажная подготовка",15000]],
+  "Полировка и защита": [
+    ["Полировка кузова",12000],["Полировка фар",5000],["Керамическое покрытие",8000],
+    ["Защитное покрытие кузова",6000],["Антидождь для стёкол",1000]],
+  "Антигравийная плёнка": [
+    ["Оклейка зон риска",55000],["Передняя часть автомобиля",49000],["Полная антигравийная защита",120000],
+    ["Капот",10000],["Отдельные элементы",2000],["Бронирование лобового стекла",20000],
+    ["Бронирование фар",3000],["Оклейка цветной плёнкой",140000],["Антихром",10000]],
+  "Тонировка": [
+    ["Тонировка",4500],["Задняя полусфера",6500],["Атермальная тонировка",8000],
+    ["Атермальная плёнка хамелеон",12000],["Снятие тонировки",1000]],
+  "Салон": [
+    ["Реставрация сидений",1500],["Реставрация кожи салона",1500],["Покраска кожаных сидений",1500],
+    ["Реставрация пластика",1000],["Перетяжка руля",6000],["Перетяжка дверных карт",2500],
+    ["Пошив чехлов",5500],["Перетяжка потолка",12000],["Перетяжка салона",40000]],
+  "Шумоизоляция": [["Шумоизоляция",4500]]
+};
+const fmt = n => n.toLocaleString("ru-RU").replace(/ /g," ") + " ₽";
+const sel = new Map();
+let cat = "Химчистка и мойка", cls = "Легковой";
+const $ = id => document.getElementById(id);
+
+function drawCats(){
+  $("cats").innerHTML = Object.keys(P).map(c =>
+    `<button type="button" class="cat${c===cat?" on":""}" data-c="${c}">${c}</button>`).join("");
+}
+function drawList(){
+  $("list").innerHTML = P[cat].map(([n,p]) => {
+    const k = cat+"|"+n, on = sel.has(k);
+    return `<label class="item${on?" on":""}"><input type="checkbox" data-k="${k}" data-p="${p}"${on?" checked":""}>
+      <span class="nm"><b>${n}</b><small>${cat}</small></span><span class="pr">от ${fmt(p)}</span></label>`;
+  }).join("");
+}
+function drawSum(){
+  const rows = [...sel].map(([k,p]) => `<li><span>${k.split("|")[1]}</span><span>от ${fmt(p)}</span></li>`);
+  $("chosen").innerHTML = rows.length ? rows.join("") : "<li><span>Пока ничего не выбрано</span></li>";
+  const t = [...sel.values()].reduce((a,b)=>a+b,0);
+  $("total").textContent = (t ? "от " : "") + fmt(t);
+}
+$("cats").addEventListener("click", e => {
+  const b = e.target.closest(".cat"); if(!b) return;
+  cat = b.dataset.c; drawCats(); drawList();
+});
+document.querySelectorAll(".dir").forEach(a => a.addEventListener("click", () => { cat = a.dataset.cat; drawCats(); drawList(); }));
+$("list").addEventListener("change", e => {
+  const i = e.target; if(!i.dataset.k) return;
+  i.checked ? sel.set(i.dataset.k, +i.dataset.p) : sel.delete(i.dataset.k);
+  i.closest(".item").classList.toggle("on", i.checked); drawSum();
+});
+$("cls").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  cls = b.dataset.v;
+  [...$("cls").children].forEach(x => x.classList.toggle("on", x===b));
+});
+$("toForm").addEventListener("click", () => {
+  if(sel.size) $("msg").value = "Хочу: " + [...sel.keys()].map(k=>k.split("|")[1]).join(", ") + ". Класс: " + cls + ".";
+});
+$("agree").addEventListener("change", e => { $("send").disabled = !e.target.checked; });
+$("req").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, v = n => (f[n].value || "").trim() || "не указано";
+  const t = [...sel.values()].reduce((a,b)=>a+b,0);
+  const lines = [
+    "🚗 Новая заявка с сайта Blanco",
+    "Имя: " + v("name"),
+    "Телефон: " + v("phone"),
+    "Машина: " + v("car") + " (" + cls + ")",
+    "Услуги: " + (sel.size ? [...sel.keys()].map(k=>k.split("|")[1]).join(", ") : "не выбраны"),
+    "Расчёт на сайте: " + (t ? "от " + fmt(t) : "нет"),
+    "Комментарий: " + v("msg")
+  ];
+  $("tgtext").textContent = lines.join("\n");
+  $("tg").style.display = "block";
+  $("tg").scrollIntoView({behavior:"smooth", block:"center"});
+});
+drawCats(); drawList(); drawSum();
+</script>
+</body>
+</html>

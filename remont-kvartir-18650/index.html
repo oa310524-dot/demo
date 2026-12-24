@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ремонт квартир и домов под ключ | демо-набросок</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Демо-набросок сайта ремонтной компании: услуги и цены, калькулятор, портфолио, заявка на замер в Telegram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17181a; --graphite:#26282b; --concrete:#3a3d41; --mut:#5d6066; --sand:#c9c1b4;
+  --sand-lt:#e9e4db; --paper:#f4f2ee; --line:#e0dbd2; --accent:#b98b52; --acc-dk:#8f6634;
+  --ok:#2f7a45; --bad:#b3261e;
+  --shadow:0 30px 70px -35px rgba(20,20,22,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Montserrat',-apple-system,sans-serif;
+  font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-weight:400;line-height:1.1;letter-spacing:-.02em}
+a{color:var(--acc-dk)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+@media(max-width:560px){.wrap{padding:0 16px}}
+.eyebrow{font-weight:500;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--acc-dk);margin-bottom:18px}
+.btn{display:inline-block;font-family:inherit;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  color:#fff;background:var(--ink);padding:18px 40px;border:1px solid var(--ink);text-decoration:none;transition:.35s;cursor:pointer;text-align:center}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.35s}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:78px;gap:16px}
+nav.solid{background:rgba(244,242,238,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-weight:600;font-size:18px;letter-spacing:.28em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--accent)}
+nav.top .logo,nav.top .nav-links a{color:#fff}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{color:var(--ink);text-decoration:none;font-size:13px;letter-spacing:.05em;font-weight:400;opacity:.85}
+.nav-links a:hover{opacity:1}
+.nav-links .btn{padding:12px 22px;color:#fff;opacity:1}
+nav.top .nav-links .btn{background:transparent;border-color:rgba(255,255,255,.55)}
+@media(max-width:980px){.nav-links a:not(.btn){display:none}}
+@media(max-width:520px){.nav-links .btn{padding:10px 14px;font-size:11px;letter-spacing:.08em}.logo{font-size:15px;letter-spacing:.18em}}
+
+/* hero */
+.hero{min-height:92vh;position:relative;display:flex;align-items:center;color:#fff;overflow:hidden;
+  background:linear-gradient(100deg,rgba(20,21,23,.94) 0%,rgba(20,21,23,.82) 45%,rgba(20,21,23,.45) 100%),url(img/gostinaya.jpg) center/cover no-repeat}
+.hero svg.bg{position:absolute;right:-6%;top:50%;transform:translateY(-50%);width:min(760px,80vw);opacity:.16}
+.hero-inner{position:relative;z-index:2;width:100%;padding-top:120px;padding-bottom:90px}
+.hero .eyebrow{color:#d8b485}
+.hero h1{font-size:clamp(38px,6.6vw,88px);font-weight:300;letter-spacing:-.035em;line-height:1.02;max-width:900px}
+.hero h1 b{font-weight:600}
+.hero p.lead{color:#e3dfd7;max-width:600px;margin:28px 0 38px;font-size:18px}
+.hero .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.hero .btn{background:#fff;color:var(--ink);border-color:#fff}
+.hero .btn:hover{background:transparent;color:#fff}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.hero .btn.ghost:hover{background:#fff;color:var(--ink)}
+.hero-meta{display:flex;gap:48px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.16);padding-top:24px;margin-top:64px}
+.hero-meta b{font-size:28px;font-weight:300;display:block;line-height:1.1}
+.hero-meta span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#b7b1a6}
+.demo-note{display:inline-block;margin-top:22px;font-size:13px;color:#d8b485;border:1px dashed rgba(216,180,133,.6);padding:7px 12px}
+@media(max-width:640px){.hero-meta{gap:26px}.hero-meta b{font-size:22px}}
+
+section{padding:clamp(70px,10vw,130px) 0}
+.sec-head{max-width:780px;margin-bottom:clamp(36px,5vw,60px)}
+.sec-head h2{font-size:clamp(30px,4.6vw,56px);font-weight:300}
+.sec-head h2 b{font-weight:600}
+.sec-head p{color:var(--concrete);margin-top:18px;font-size:17px}
+
+/* services */
+.serv-sec{background:var(--ink);color:var(--paper)}
+.serv-sec .eyebrow{color:var(--accent)}
+.serv-sec .sec-head h2{color:#fff}
+.serv-sec .sec-head p{color:#b7b1a6}
+.serv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--concrete);border:1px solid var(--concrete)}
+.serv{background:var(--ink);padding:40px 34px;transition:.4s}
+.serv:hover{background:var(--graphite)}
+.serv .no{font-size:13px;color:var(--accent);letter-spacing:.14em;font-weight:500}
+.serv h3{font-size:22px;margin:14px 0 10px;color:#fff}
+.serv p{color:#a9a399;font-size:15px}
+.serv .price{margin-top:16px;color:#e9e4db;font-weight:500}
+.serv .price small{color:#8d877d;font-weight:300}
+.serv-foot{margin-top:22px;font-size:13px;color:#8d877d}
+@media(max-width:860px){.serv-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.serv-grid{grid-template-columns:1fr}}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.calc>*{min-width:0}
+.panel{background:#fff;border:1px solid var(--line);padding:clamp(22px,3vw,36px)}
+.panel h3{font-size:20px;font-weight:500;margin-bottom:6px}
+.panel .sub{font-size:14px;color:var(--mut);margin-bottom:20px}
+.wrow{display:grid;grid-template-columns:1fr 132px;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.wrow:first-of-type{border-top:0}
+.wrow b{font-weight:500;font-size:15px;display:block}
+.wrow span{font-size:13px;color:var(--mut)}
+.area{display:flex;align-items:center;border:1px solid var(--sand);background:var(--paper)}
+.area input{width:100%;min-width:0;border:0;background:transparent;padding:12px 10px;font:inherit;font-size:16px;color:var(--ink);text-align:right;outline:none}
+.area i{font-style:normal;font-size:13px;color:var(--mut);padding-right:10px}
+.area:focus-within{border-color:var(--ink)}
+.opts{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:10px 0;cursor:pointer}
+.chk input{width:18px;height:18px;margin-top:4px;accent-color:var(--ink);flex-shrink:0}
+.chk em{font-style:normal;color:var(--acc-dk);font-weight:500}
+.result{position:sticky;top:96px;background:var(--ink);color:var(--paper)}
+.result h3{color:#fff}
+.result .sub{color:#a9a399}
+.lines{list-style:none;font-size:14px;color:#d5d0c7;margin:4px 0 14px}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #34363a}
+.lines li span:last-child{white-space:nowrap}
+.sum{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#a9a399;margin-top:8px}
+.big{font-size:clamp(28px,3.6vw,40px);font-weight:400;color:#fff;line-height:1.15;margin:4px 0 6px}
+.result .hint{font-size:13px;color:#a9a399}
+.result .btn{width:100%;margin-top:22px;background:var(--accent);border-color:var(--accent)}
+.result .btn:hover{background:transparent;color:#fff}
+.empty{font-size:15px;color:#a9a399;padding:12px 0}
+@media(max-width:900px){.calc{grid-template-columns:1fr}.result{position:static}}
+@media(max-width:420px){.wrow{grid-template-columns:1fr 112px}}
+
+/* how price */
+.how{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.how .panel ul{list-style:none}
+.how .panel li{padding:10px 0 10px 26px;border-top:1px solid var(--line);position:relative;font-size:15px}
+.how .panel li:first-child{border-top:0}
+.how .panel li::before{content:'';position:absolute;left:0;top:19px;width:12px;height:2px;background:var(--accent)}
+@media(max-width:800px){.how{grid-template-columns:1fr}}
+
+/* process */
+.proc-sec{background:var(--sand-lt)}
+.proc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
+.proc .n{font-size:46px;font-weight:200;color:var(--acc-dk);line-height:1;letter-spacing:-.03em}
+.proc h3{font-size:18px;font-weight:500;margin:14px 0 8px}
+.proc p{color:var(--concrete);font-size:14.5px}
+@media(max-width:1000px){.proc-grid{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:700px){.proc-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.proc-grid{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:860px}
+.faq details{border-top:1px solid var(--line);padding:20px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-size:18px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--acc-dk);font-weight:300;font-size:26px;line-height:1}
+.faq details[open] summary::after{content:'−'}
+.faq p{color:var(--concrete);margin-top:12px;font-size:15.5px}
+
+/* contact / form */
+.contact{display:grid;grid-template-columns:1fr 1.1fr}
+.contact>*{min-width:0}
+.contact-info{background:var(--ink);color:var(--paper);padding:clamp(36px,6vw,80px)}
+.contact-info .eyebrow{color:var(--accent)}
+.contact-info h2{color:#fff;font-size:clamp(28px,3.8vw,46px);font-weight:300;margin-bottom:22px}
+.contact-info h2 b{font-weight:600}
+.contact-info p{color:#b7b1a6;font-size:15px;margin-bottom:14px}
+.contact-info .row{display:flex;gap:14px;margin:20px 0;align-items:flex-start}
+.contact-info .row svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.4;flex-shrink:0;margin-top:3px}
+.contact-info .row b{display:block;font-weight:500;font-size:15px;color:#fff}
+.contact-info .row span{font-size:14px;color:#a9a399}
+.form-wrap{background:var(--sand-lt);padding:clamp(28px,6vw,80px)}
+.form-wrap h3{font-size:28px;margin-bottom:8px}
+.form-wrap>p{color:var(--concrete);font-size:14px;margin-bottom:22px}
+.calc-sum{background:#fff;border:1px solid var(--line);padding:14px 16px;font-size:14px;margin-bottom:20px}
+.calc-sum b{font-weight:600}
+.calc-sum.no{color:var(--mut)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--concrete);margin-bottom:7px}
+.field input,.field textarea{width:100%;padding:14px 16px;border:1px solid var(--sand);background:var(--paper);
+  font-family:inherit;font-weight:400;font-size:16px;color:var(--ink);outline:none;transition:.3s}
+.field textarea{min-height:90px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-wrap .btn{width:100%;margin-top:8px}
+.msg{margin-top:14px;font-size:15px;min-height:1.4em}
+.msg.ok{color:var(--ok);font-weight:500}
+.msg.err{color:var(--bad);font-weight:500}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+
+footer{background:var(--graphite);color:#a9a399;padding:48px 0 70px;font-size:13px}
+footer .logo{color:#fff;display:inline-block;margin-bottom:16px}
+footer p{margin:6px 0;max-width:820px}
+footer a{color:#d8c4a6}
+
+.mbar{display:none}
+@media(max-width:900px){
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--ink);color:#fff;border-top:2px solid var(--accent);
+    padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;
+    transform:translateY(110%);transition:transform .3s}
+  .mbar.on{transform:none}
+  .mbar b{font-weight:500;font-size:16px;white-space:nowrap}
+  .mbar a{color:#d8b485;text-decoration:none;white-space:nowrap;font-size:13px}
+  .demo-tag{display:none}
+}
+.demo-tag{position:fixed;bottom:14px;left:14px;z-index:80;background:var(--ink);color:#d8b485;
+  font-size:11px;letter-spacing:.08em;padding:9px 14px;border:1px solid var(--accent);text-decoration:none}
+
+/* portfolio + about (демо) */
+.pf-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.pf{position:relative;margin:0;overflow:hidden;aspect-ratio:4/3;grid-column:span 2}
+.pf.big{grid-column:span 3;aspect-ratio:16/10}
+.pf img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.pf:hover img{transform:scale(1.04)}
+.pf figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;background:linear-gradient(transparent,rgba(10,10,10,.82));color:#fff;font-weight:500;font-size:15px}
+.pf figcaption span{display:block;font-weight:300;font-size:13px;color:#ddd6ca}
+.pf-note{margin-top:16px;font-size:13px;color:var(--mut)}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center}
+.about img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.about-cards{display:grid;gap:12px;margin-top:22px}
+.about-cards div{border-left:3px solid var(--accent);padding:6px 0 6px 16px}
+.about-cards b{display:block;font-weight:600}
+.about-cards span{color:var(--concrete);font-size:15px}
+@media(max-width:860px){.pf-grid{grid-template-columns:minmax(0,1fr)}.pf,.pf.big{grid-column:auto;aspect-ratio:4/3}.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<nav id="nav" class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">РОВНЫЙ<span>·</span>УГОЛ</a>
+    <div class="nav-links">
+      <a href="#services">Работы и цены</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#about">О компании</a>
+      <a href="#steps">Как работаем</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contact" class="btn">Заявка на замер</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <svg class="bg" viewBox="0 0 400 400" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.2">
+    <rect x="40" y="40" width="320" height="320"/><path d="M40 360 L360 40"/><path d="M40 200 H360 M200 40 V360"/>
+    <path d="M40 120 H120 V40"/><circle cx="200" cy="200" r="90"/><path d="M290 360 v-26 M330 360 v-14 M250 360 v-14 M210 360 v-14 M170 360 v-26 M130 360 v-14 M90 360 v-14"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Отделочная бригада · квартиры и дома</div>
+    <h1>Ремонт квартир и домов <b>под ключ</b></h1>
+    <p class="lead">Рассчитайте примерную стоимость за минуту. Точную смету составим после замера. Обои, покраска, шпаклёвка, плитка и ламинат в квартирах и домах: расчёт сразу придёт бригадиру вместе с заявкой, и Вам не придётся повторять всё по телефону.</p>
+    <div class="cta-row">
+      <a href="#calc" class="btn">Посчитать стоимость</a>
+      <a href="#contact" class="btn ghost">Заявка на замер</a>
+    </div>
+    <div class="demo-note">Демо-набросок для задания №18650: компания вымышленная, цены условные, фото свободные</div>
+    <div class="hero-meta">
+      <div><b>6 видов работ</b><span>от демонтажа до плитки</span></div>
+      <div><b>от 15 000 ₽</b><span>минимальный заказ</span></div>
+      <div><b>±10–15 %</b><span>точность онлайн-оценки</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- SERVICES -->
+<section class="serv-sec" id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Работы и цены</div>
+      <h2>Что делаем <b>и сколько стоит</b></h2>
+      <p>Цена — за квадратный метр работы, материалы считаются отдельно. Площадь стен и пола можно взять из плана квартиры или измерить рулеткой.</p>
+    </div>
+    <div class="serv-grid" id="servGrid"></div>
+    <p class="serv-foot">Цены в демо условные, в настоящем сайте будут Ваши. Не являются публичной офертой.</p>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calc">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Калькулятор</div>
+      <h2>Предварительная <b>стоимость ремонта</b></h2>
+      <p>Впишите площадь только тех работ, которые нужны. Оценка — ориентир для бюджета; окончательную цену бригадир назовёт после бесплатного замера.</p>
+    </div>
+    <div class="calc">
+      <div class="panel">
+        <h3>1. Работы и площадь</h3>
+        <p class="sub">Площадь в м². Пустое поле — работа не нужна.</p>
+        <div id="works"></div>
+        <div class="opts">
+          <h3>2. Условия</h3>
+          <div id="opts"></div>
+        </div>
+      </div>
+      <div class="panel result" aria-live="polite">
+        <h3>Ваш расчёт</h3>
+        <p class="sub">Обновляется сразу, как только Вы меняете данные.</p>
+        <div id="resBody"><p class="empty">Впишите площадь хотя бы одной работы — здесь появится оценка.</p></div>
+        <a href="#contact" class="btn" id="toForm">Отправить расчёт и записаться на замер</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW PRICE -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Честная оценка</div>
+      <h2>Что входит в онлайн-расчёт, <b>а что только после замера</b></h2>
+    </div>
+    <div class="how">
+      <div class="panel rv">
+        <h3>Калькулятор учитывает</h3>
+        <ul>
+          <li>виды работ и их площадь</li>
+          <li>срочный старт — +20 %</li>
+          <li>старый фонд и сильно неровные стены — +10 %</li>
+          <li>минимальный заказ — 15 000 ₽</li>
+        </ul>
+      </div>
+      <div class="panel rv">
+        <h3>Уточняем на замере</h3>
+        <ul>
+          <li>точную площадь и состояние стен и пола</li>
+          <li>материалы: чьи, какие и сколько нужно</li>
+          <li>дополнительные работы: проёмы, откосы, пороги, вынос мусора</li>
+          <li>сроки и порядок оплаты по этапам — фиксируем в смете и договоре</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO (демо) -->
+<section id="portfolio">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Портфолио</div>
+      <h2>Как выглядит <b>результат</b></h2>
+      <p>В настоящем сайте здесь будут Ваши объекты: фото «до и после», адрес района, сроки и что делали. Фотографии и подписи Вы сможете менять сами.</p>
+    </div>
+    <div class="pf-grid">
+      <figure class="pf big"><img src="img/kuhnya.jpg" alt="Светлая кухня после ремонта" loading="lazy"><figcaption>Кухня под ключ<span>пример подписи: 12 м², 3 недели</span></figcaption></figure>
+      <figure class="pf big"><img src="img/kuhnya2.jpg" alt="Кухня с барной стойкой" loading="lazy"><figcaption>Кухня с барной стойкой<span>плитка, столешница, свет</span></figcaption></figure>
+      <figure class="pf"><img src="img/vannaya.jpg" alt="Ванная с новой плиткой" loading="lazy"><figcaption>Ванная<span>плитка, сантехника</span></figcaption></figure>
+      <figure class="pf"><img src="img/pol.jpg" alt="Комната с новым полом" loading="lazy"><figcaption>Полы и стены<span>чистовая отделка</span></figcaption></figure>
+      <figure class="pf"><img src="img/demontazh.jpg" alt="Демонтаж перед ремонтом" loading="lazy"><figcaption>Этап: демонтаж<span>с этого начинается ремонт</span></figcaption></figure>
+    </div>
+    <p class="pf-note">В демо стоят свободные фото для примера. Это не объекты компании.</p>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="proc-sec" id="steps">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Как работаем</div>
+      <h2>Пять шагов <b>от заявки до приёмки</b></h2>
+    </div>
+    <div class="proc-grid">
+      <div class="proc rv"><div class="n">01</div><h3>Расчёт и заявка</h3><p>Считаете ремонт в калькуляторе и отправляете заявку — расчёт приходит бригадиру.</p></div>
+      <div class="proc rv"><div class="n">02</div><h3>Звонок</h3><p>Бригадир перезванивает, уточняет детали и договаривается о времени замера.</p></div>
+      <div class="proc rv"><div class="n">03</div><h3>Замер и смета</h3><p>Приезжаем, всё измеряем и составляем смету с точной ценой и сроками.</p></div>
+      <div class="proc rv"><div class="n">04</div><h3>Работа по этапам</h3><p>Работаем по договору и согласованному плану, оплата — по этапам.</p></div>
+      <div class="proc rv"><div class="n">05</div><h3>Приёмка</h3><p>Принимаете каждый этап; замечания исправляем до подписания акта.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Вопросы</div>
+      <h2>Частые <b>вопросы</b></h2>
+    </div>
+    <div class="faq">
+      <details><summary>Почему цена в калькуляторе — «от и до»?</summary><p>Онлайн нельзя увидеть стены и пол. Состояние основания, углы и проёмы меняют объём работ, поэтому калькулятор даёт вилку: от −10 % до +15 % от расчёта. Точную цену называем в смете после замера.</p></details>
+      <details><summary>Материалы входят в цену?</summary><p>Нет, в калькуляторе только работа. Материалы можно купить самим или поручить бригаде — это обсуждается на замере и записывается в смету.</p></details>
+      <details><summary>Как посчитать площадь стен?</summary><p>Периметр комнаты умножьте на высоту потолка и вычтите окна и двери. Например, комната 4 × 3 м с потолком 2,7 м: (4 + 3) × 2 × 2,7 = 37,8 м², минус окно и дверь ≈ 34 м². Если сомневаетесь — оставьте примерную цифру, на замере уточним.</p></details>
+      <details><summary>Замер платный?</summary><p>В демо замер указан бесплатным. Условие согласуется с владельцем компании.</p></details>
+      <details><summary>Что будет после отправки заявки?</summary><p>Заявка с Вашим расчётом сразу приходит бригадиру в Telegram. Он перезвонит в удобное Вам время. Заявка — это не договор и не окончательная цена.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT (демо) -->
+<section id="about" style="padding-top:0">
+  <div class="wrap about">
+    <img src="img/gostinaya.jpg" alt="Гостиная после ремонта" loading="lazy">
+    <div>
+      <div class="eyebrow">О компании</div>
+      <h2 style="font-size:clamp(30px,4.2vw,50px);font-weight:300">Здесь будет <b>рассказ о Вас</b></h2>
+      <p style="color:var(--concrete);margin-top:16px">Сколько лет на рынке, сколько объектов сдано, кто в команде. Ниже пример блоков, которые обычно убеждают заказчика.</p>
+      <div class="about-cards">
+        <div><b>Смета и договор</b><span>цена фиксируется до начала работ</span></div>
+        <div><b>Оплата по этапам</b><span>платите за принятую работу</span></div>
+        <div><b>Гарантия</b><span>срок и условия укажете Вы</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding:0">
+  <div class="contact">
+    <div class="contact-info">
+      <div class="eyebrow">Заявка на замер</div>
+      <h2>Оставьте контакт, <b>перезвоним и договоримся о замере</b></h2>
+      <p>Расчёт из калькулятора прикрепится к заявке автоматически.</p>
+      <div class="row"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Ваш город и пригород</b><span>район работы уточняется с владельцем</span></div></div>
+      <div class="row"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><b>+7 (___) ___-__-__</b><span>сюда подставим телефон бригады</span></div></div>
+      <div class="row"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Пн–Сб, 9:00–20:00</b><span>часы работы — условные</span></div></div>
+    </div>
+    <div class="form-wrap">
+      <h3>Заявка на замер</h3>
+      <p>Поля со звёздочкой обязательны.</p>
+      <div class="calc-sum no" id="calcSum">Расчёт не выбран — можно отправить заявку и без него, бригадир всё уточнит по телефону.</div>
+      <form id="lead" novalidate>
+        <div class="two">
+          <div class="field"><label for="f-name">Имя *</label><input id="f-name" name="name" autocomplete="name" maxlength="100"></div>
+          <div class="field"><label for="f-phone">Телефон *</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 900 123-45-67" maxlength="40"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="f-when">Когда удобно позвонить</label><input id="f-when" name="when" placeholder="например, будни после 18:00" maxlength="150"></div>
+          <div class="field"><label for="f-district">Район</label><input id="f-district" name="district" placeholder="например, Центральный" maxlength="100"></div>
+        </div>
+        <div class="field"><label for="f-comment">Комментарий</label><textarea id="f-comment" name="comment" maxlength="1000" placeholder="Что нужно сделать, есть ли материалы, когда хотите начать"></textarea></div>
+        <div class="hp" aria-hidden="true"><label>Сайт <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="chk"><input type="checkbox" id="agree"><span>Я согласен(на) на обработку имени, телефона и данных расчёта для связи по заявке. <a href="politika.html" target="_blank">Политика обработки данных</a></span></label>
+        <button class="btn" id="send" type="submit">Отправить заявку</button>
+        <div class="msg" id="msg" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top">РОВНЫЙ<span>·</span>УГОЛ</a>
+    <p><b>Демо-набросок</b> Андрея Онищенко для задания №18650 на Freelance.ru. Компания «Ровный угол» вымышленная; цены, часы работы и условия условные. Фото в портфолио свободные (Flickr): Paintzen, nenadstojkovicart, Wonderlane, Studio Sarah Lou (CC BY 2.0); jm3, OlgerFallasPainting (CC BY-SA 2.0). Это не выполненные объекты.</p>
+    <p>Заявки с демо приходят разработчику в Telegram, чтобы было видно, как работает форма. <a href="politika.html">Политика обработки данных</a>.</p>
+    <p>ИП / ООО владельца · ИНН —— · ОГРН —— (подставим реквизиты владельца)</p>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar" aria-hidden="true"><div>Оценка: <b id="mbarSum"></b></div><a href="#resBody">Подробнее ↓</a></div>
+<a class="demo-tag" href="#top">✦ Демо-набросок</a>
+
+<script>
+// Учебный прайс и расчёт · отделочная бригада «Ровный угол» (вымышленная, Нижний Новгород).
+// Один файл на всё: его вставляет в страницу build.py и его же импортирует worker (пересчёт суммы на сервере).
+// Цены УЧЕБНЫЕ — требуют согласования с владельцем. Поменяли цену → пересобрать сайт и передеплоить worker.
+const CONFIG = {
+  works: [
+    { k: "demontazh",  name: "Демонтаж старых покрытий",        price: 150,  hint: "снять обои, плитку, ламинат" },
+    { k: "shpaklevka", name: "Шпаклёвка стен",                  price: 450,  hint: "выравнивание под обои или покраску" },
+    { k: "oboi",       name: "Поклейка обоев",                  price: 350,  hint: "флизелиновые, виниловые, под покраску" },
+    { k: "pokraska",   name: "Покраска стен в 2 слоя",          price: 400,  hint: "с грунтовкой" },
+    { k: "laminat",    name: "Укладка ламината",                price: 450,  hint: "с подложкой, без порогов" },
+    { k: "plitka",     name: "Укладка плитки",                  price: 1600, hint: "стены или пол, с затиркой" },
+  ],
+  options: [
+    { k: "urgent", name: "Срочный старт — в течение недели", pct: 20 },
+    { k: "old",    name: "Старый фонд, сильно неровные стены", pct: 10 },
+  ],
+  minOrder: 15000,   // минимальный заказ, ₽
+  low: 0.90,         // вилка оценки: от −10 %
+  high: 1.15,        // … до +15 % (точно — после замера)
+  maxArea: 1000,     // м² на одну работу — защита от опечаток
+};
+
+// choice = { areas: { oboi: 40, ... }, options: ["urgent"] }  →  null, если не выбрано ни одной работы
+function calc(choice, cfg = CONFIG) {
+  const areas = (choice && choice.areas) || {};
+  const lines = [];
+  for (const w of cfg.works) {
+    const a = Math.round(Number(areas[w.k]) * 10) / 10;           // до 0,1 м²
+    if (!(a > 0) || a > cfg.maxArea) continue;
+    lines.push({ k: w.k, name: w.name, area: a, unit: w.price, sum: Math.round(a * w.price) });
+  }
+  if (!lines.length) return null;
+  const opts = cfg.options.filter((o) => Array.isArray(choice.options) && choice.options.includes(o.k));
+  const subtotal = lines.reduce((s, l) => s + l.sum, 0);
+  const pct = opts.reduce((s, o) => s + o.pct, 0);
+  const withOpts = Math.round(subtotal * (1 + pct / 100));
+  const minApplied = withOpts < cfg.minOrder;
+  const total = minApplied ? cfg.minOrder : withOpts;
+  return {
+    lines, options: opts, subtotal, pct, minApplied, total,
+    from: Math.floor((total * cfg.low) / 100) * 100,               // округляем вниз до сотни
+    to: Math.ceil((total * cfg.high) / 100) * 100,                 // и вверх до сотни
+  };
+}
+
+const LEAD_URL = "https://rovny-ugol-demo-lead.oa310524.workers.dev/lead";   // адрес приёма заявок (Cloudflare Worker), подставляется при сборке
+
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => n.toLocaleString("ru-RU") + " ₽";
+const state = { areas: {}, options: [] };
+
+// карточки услуг и поля калькулятора — из одного прайса
+$("servGrid").innerHTML = CONFIG.works.map((w, i) =>
+  `<div class="serv rv"><div class="no">${String(i + 1).padStart(2, "0")}</div><h3>${w.name}</h3><p>${w.hint}</p>` +
+  `<div class="price">${fmt(w.price)} <small>за м²</small></div></div>`).join("");
+$("works").innerHTML = CONFIG.works.map((w) =>
+  `<div class="wrow"><div><b>${w.name}</b><span>${fmt(w.price)}/м² · ${w.hint}</span></div>` +
+  `<label class="area"><input type="number" inputmode="decimal" min="0" max="${CONFIG.maxArea}" step="0.1" data-k="${w.k}" aria-label="${w.name}, м²" placeholder="0"><i>м²</i></label></div>`).join("");
+$("opts").innerHTML = CONFIG.options.map((o) =>
+  `<label class="chk"><input type="checkbox" data-o="${o.k}"><span>${o.name} <em>+${o.pct} %</em></span></label>`).join("");
+
+let calcVisible = false;
+function render() {
+  const r = calc(state, CONFIG);
+  $("mbar").classList.toggle("on", !!r && calcVisible);
+  if (r) $("mbarSum").textContent = fmt(r.from) + " – " + fmt(r.to);
+  if (!r) {
+    $("resBody").innerHTML = `<p class="empty">Впишите площадь хотя бы одной работы — здесь появится оценка.</p>`;
+    $("calcSum").className = "calc-sum no";
+    $("calcSum").textContent = "Расчёт не выбран — можно отправить заявку и без него, бригадир всё уточнит по телефону.";
+    return;
+  }
+  const opt = r.options.map((o) => `<li><span>${o.name}</span><span>+${o.pct} %</span></li>`).join("");
+  $("resBody").innerHTML =
+    `<ul class="lines">${r.lines.map((l) => `<li><span>${l.name}, ${l.area.toLocaleString("ru-RU")} м²</span><span>${fmt(l.sum)}</span></li>`).join("")}${opt}` +
+    (r.minApplied ? `<li><span>Минимальный заказ</span><span>${fmt(CONFIG.minOrder)}</span></li>` : "") + `</ul>` +
+    `<div class="sum">Расчёт по прайсу</div><div class="big">${fmt(r.total)}</div>` +
+    `<div class="sum">Предварительная оценка</div><div class="big" style="font-size:clamp(22px,2.6vw,28px)">${fmt(r.from)} – ${fmt(r.to)}</div>` +
+    `<p class="hint">Это не окончательная цена: точную сумму бригадир назовёт в смете после замера. Материалы не входят.</p>`;
+  $("calcSum").className = "calc-sum";
+  $("calcSum").innerHTML = `К заявке прикреплён расчёт: <b>${r.lines.map((l) => l.name.toLowerCase() + " " + l.area.toLocaleString("ru-RU") + " м²").join(", ")}</b>` +
+    (r.options.length ? ` · ${r.options.map((o) => o.name.toLowerCase()).join(", ")}` : "") +
+    ` · оценка <b>${fmt(r.from)} – ${fmt(r.to)}</b>`;
+}
+$("works").addEventListener("input", (e) => {
+  const k = e.target.dataset.k; if (!k) return;
+  const v = parseFloat(String(e.target.value).replace(",", "."));
+  if (v > 0) state.areas[k] = Math.min(v, CONFIG.maxArea); else delete state.areas[k];
+  render();
+});
+$("opts").addEventListener("change", (e) => {
+  const k = e.target.dataset.o; if (!k) return;
+  state.options = [...document.querySelectorAll("#opts input:checked")].map((i) => i.dataset.o);
+  render();
+});
+
+// заявка → worker → Telegram владельца (сумму worker пересчитывает сам)
+$("lead").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, btn = $("send");
+  const say = (t, c) => { $("msg").textContent = t; $("msg").className = "msg " + (c || ""); };
+  const name = f.name.value.trim(), phone = f.phone.value.trim();
+  if (!name) return say("Напишите, как к Вам обращаться.", "err");
+  if ((phone.match(/\d/g) || []).length < 10) return say("Укажите телефон полностью, например +7 900 123-45-67.", "err");
+  if (!$("agree").checked) return say("Отметьте согласие на обработку данных — без него заявку отправить нельзя.", "err");
+  const r = calc(state, CONFIG);
+  btn.disabled = true; btn.textContent = "Отправляю…"; say("");
+  try {
+    const res = await fetch(LEAD_URL, { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ areas: state.areas, options: state.options, total: r ? r.total : 0, name, phone,
+        when: f.when.value.trim(), district: f.district.value.trim(), comment: f.comment.value.trim(), consent: true, website: f.website.value }) });
+    const d = await res.json().catch(() => ({}));
+    if (res.status === 429) return say("Вы уже отправили несколько заявок — бригадир перезвонит.", "err");
+    if (!res.ok || !d.ok) throw new Error(d.error || res.status);
+    say("Спасибо! Заявка отправлена ✓ Бригадир перезвонит в удобное Вам время.", "ok");
+    f.reset();
+  } catch (err) {
+    say("Не получилось отправить заявку. Проверьте интернет и попробуйте ещё раз.", "err");
+  } finally { btn.disabled = false; btn.textContent = "Отправить заявку"; }
+});
+
+// анимации и шапка
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+// полоска с оценкой на телефоне — пока виден калькулятор
+new IntersectionObserver((es) => { calcVisible = es[0].isIntersecting; render(); }, { threshold: 0 }).observe($("works"));
+const nav = $("nav");
+const onScroll = () => { const t = scrollY < 60; nav.classList.toggle("top", t); nav.classList.toggle("solid", !t); };
+addEventListener("scroll", onScroll); onScroll();
+render();
+</script>
+</body>
+</html>

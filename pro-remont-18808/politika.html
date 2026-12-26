@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Политика обработки данных · «Ровный угол» (учебный проект)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17181a;--paper:#f4f2ee;--line:#e0dbd2;--accent:#b98b52;--acc-dk:#8f6634;--concrete:#3a3d41}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:'Montserrat',-apple-system,sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+a{color:var(--acc-dk)}
+.wrap{max-width:780px;margin:0 auto;padding:0 28px}
+@media(max-width:560px){.wrap{padding:0 16px}}
+header{border-bottom:1px solid var(--line);padding:22px 0}
+.logo{font-weight:600;letter-spacing:.28em;color:var(--ink);text-decoration:none}
+.logo span{color:var(--accent)}
+h1{font-size:clamp(28px,5vw,42px);font-weight:400;line-height:1.15;margin:40px 0 10px}
+.demo{display:inline-block;font-size:13px;color:var(--acc-dk);border:1px dashed var(--accent);padding:6px 12px;margin-bottom:20px}
+h2{font-size:19px;font-weight:600;margin:28px 0 8px}
+p,li{margin-bottom:8px;font-size:15.5px}
+ul{padding-left:20px}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;font-size:13px;color:var(--concrete)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="index.html">РОВНЫЙ<span>·</span>УГОЛ</a></div></header>
+<main class="wrap">
+  <h1>Политика обработки данных</h1>
+  <div class="demo">Учебный проект: бригада вымышленная</div>
+  <p>Это демонстрационный сайт, сделанный для аттестации курса «Claude Мастер». Отделочной бригады «Ровный угол» не существует.</p>
+  <h2>Какие данные собираются</h2>
+  <ul>
+    <li>имя и телефон — обязательно, чтобы перезвонить по заявке;</li>
+    <li>удобное время звонка, район и комментарий — если Вы их указали;</li>
+    <li>данные расчёта из калькулятора: выбранные работы, площади, условия и сумма.</li>
+  </ul>
+  <h2>Зачем и куда они уходят</h2>
+  <p>Только для связи по заявке. В учебном проекте заявка приходит сообщением в Telegram разработчику сайта, чтобы проверить работу формы. Сайт заявки не хранит. Если отправка в Telegram не удалась, заявка хранится до 14 дней, чтобы её можно было отправить вручную, и затем удаляется.</p>
+  <h2>Согласие и его отзыв</h2>
+  <p>Заявка отправляется только после того, как Вы отметили согласие в форме. Чтобы отозвать согласие и удалить данные заявки, напишите в Telegram-бот <a href="https://t.me/rovny_ugol_demo_bot">@rovny_ugol_demo_bot</a> — сообщение получит разработчик, и данные будут удалены.</p>
+  <h2>Для настоящего бизнеса</h2>
+  <p>На сайте реального владельца здесь будет его политика: кто оператор персональных данных, его реквизиты, цели и сроки хранения, порядок отзыва согласия по 152-ФЗ «О персональных данных».</p>
+</main>
+<footer><div class="wrap">«Ровный угол» — учебный проект. <a href="index.html">Вернуться на сайт</a></div></footer>
+</body>
+</html>

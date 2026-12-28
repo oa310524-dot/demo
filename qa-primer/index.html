@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Пример отчёта о тестировании сайта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#17202a;--mut:#5d6773;--line:#e3e7ec;--ok:#1f8a4c;--crit:#c62828;--imp:#e0661b;--mid:#c99a06;--low:#5b7083;--acc:#2457d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,-apple-system,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{background:#17202a;color:#fff;padding:36px 0 30px}
+header h1{margin:0 0 8px;font-size:clamp(26px,4vw,36px)}
+header p{margin:0;color:#c4ccd6}
+.note{background:#fff7e0;border:1px solid #f1dc9c;border-radius:10px;padding:12px 14px;margin:20px 0;font-size:14px}
+h2{font-size:22px;margin:34px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:26px}
+.kpi span{color:var(--mut);font-size:13px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#eef1f5;font-weight:600}
+td.ok{color:var(--ok);font-weight:600}
+.tbl{overflow-x:auto}
+.bug{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--low);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.bug.imp{border-left-color:var(--imp)}.bug.mid{border-left-color:var(--mid)}
+.bug h3{margin:0 0 6px;font-size:17px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;background:var(--low);margin-right:6px}
+.imp .tag{background:var(--imp)}.mid .tag{background:var(--mid)}
+.bug dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 12px;margin:10px 0 0}
+.bug dt{color:var(--mut)}.bug dd{margin:0}
+.bug ol{margin:0;padding-left:18px}
+.bug img{max-width:min(100%,420px);border:1px solid var(--line);border-radius:8px;margin-top:10px;display:block}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.shots figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}
+.shots img{width:100%;height:200px;object-fit:cover;object-position:top;border-radius:6px;display:block}
+.shots figcaption{font-size:12px;color:var(--mut);margin-top:6px}
+ul.check{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
+ul.check li:before{content:"✓ ";color:var(--ok);font-weight:700}
+footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}ul.check{grid-template-columns:minmax(0,1fr)}.bug dl{grid-template-columns:minmax(0,1fr)}.bug dt{font-weight:600;color:var(--ink)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Пример отчёта о тестировании сайта</h1>
+  <p>Объект: демо-сайт детейлинг-центра с калькулятором и формой заявки · <a href="https://oa310524-dot.github.io/demo/blanco-krd/" style="color:#9cc0ff">открыть сайт</a> · 28.12.2026 · тестировщик: Андрей Онищенко</p>
+</div></header>
+
+<div class="wrap">
+  <div class="note"><b>Это пример формата.</b> Проверялся мой собственный демо-сайт, а не сайт заказчика. Так будет выглядеть отчёт по Вашему сайту: окружения, чек-лист, найденные ошибки с шагами и скриншотами, советы по удобству.</div>
+
+  <h2>Итог</h2>
+  <div class="grid">
+    <div class="kpi"><b>9</b><span>окружений: 3 браузера × 3 экрана</span></div>
+    <div class="kpi"><b style="color:var(--ok)">0</b><span>критичных ошибок</span></div>
+    <div class="kpi"><b style="color:var(--imp)">1</b><span>важная: форма без проверки телефона</span></div>
+    <div class="kpi"><b>3</b><span>замечания по удобству</span></div>
+  </div>
+  <p>Сайт открывается и считает одинаково во всех браузерах, ошибок в консоли и битых ссылок нет. <b>Исправить первым:</b> форма принимает заявку без имени и с телефоном «abc», такую заявку владелец не сможет обработать.</p>
+
+  <h2>Окружения</h2>
+  <div class="tbl"><table>
+    <tr><th>Браузер</th><th>Компьютер 1440×900</th><th>Планшет 768×1024</th><th>Телефон 390×844</th></tr>
+    <tr><td>Chrome (Chromium 156)</td><td class="ok">ок · 0,9 с</td><td class="ok">ок · 0,5 с</td><td class="ok">ок · 0,5 с</td></tr>
+    <tr><td>Firefox</td><td class="ok">ок · 0,5 с</td><td class="ok">ок · 0,4 с</td><td class="ok">ок · 0,4 с</td></tr>
+    <tr><td>Safari (WebKit)</td><td class="ok">ок · 0,7 с</td><td class="ok">ок · 0,4 с</td><td class="ok">ок · 0,4 с</td></tr>
+  </table></div>
+  <p style="color:var(--mut);font-size:13px">«ок» = страница загрузилась, нет горизонтальной прокрутки, нет ошибок в консоли, все картинки загрузились, калькулятор посчитал верно. Время = полная загрузка страницы. Для Edge в отчёте по Вашему сайту добавлю отдельный столбец.</p>
+
+  <h2>Чек-лист: что проверено</h2>
+  <ul class="check">
+    <li>Загрузка страницы и время загрузки</li>
+    <li>Ошибки JavaScript в консоли</li>
+    <li>Битые ссылки и файлы (ответы 404)</li>
+    <li>Все картинки загружаются, у всех есть описание (alt)</li>
+    <li>Нет горизонтальной прокрутки на телефоне</li>
+    <li>Калькулятор: выбор услуг, сумма, переход в заявку</li>
+    <li>Кнопка «Отправить» выключена без согласия на ПДн</li>
+    <li>Расчёт попадает в комментарий заявки</li>
+    <li>Проверка полей формы (имя, телефон)</li>
+    <li>Навигация по разделам на телефоне</li>
+    <li>Контакты: кликабельный телефон и мессенджеры</li>
+    <li>Размер кнопок и галочек для пальца</li>
+  </ul>
+
+  <h2>Найденные ошибки и замечания</h2>
+
+  <div class="bug imp">
+    <h3><span class="tag">Важно</span>Форма отправляет заявку без имени и с неверным телефоном</h3>
+    <dl>
+      <dt>Где</dt><dd>Блок «Заявка на детейлинг»</dd>
+      <dt>Шаги</dt><dd><ol><li>Оставить поле «Имя» пустым.</li><li>В поле «Телефон» ввести «abc».</li><li>Отметить согласие и нажать «Отправить заявку».</li></ol></dd>
+      <dt>Ожидаемо</dt><dd>Подсказка «Укажите имя» и «Проверьте номер телефона», заявка не отправляется.</dd>
+      <dt>Фактически</dt><dd>Заявка уходит с «Имя: не указано» и «Телефон: abc». Владелец не сможет перезвонить.</dd>
+      <dt>Окружение</dt><dd>Все 3 браузера, все размеры экрана</dd>
+      <dt>Как исправить</dt><dd>Сделать имя и телефон обязательными, проверять, что в телефоне не меньше 10 цифр, подставлять маску +7 (___) ___-__-__.</dd>
+    </dl>
+    <img src="img/bug-form.jpg" alt="Заявка с пустым именем и телефоном abc" loading="lazy">
+  </div>
+
+  <div class="bug mid">
+    <h3><span class="tag">Средне</span>На телефоне нет меню разделов</h3>
+    <dl>
+      <dt>Где</dt><dd>Шапка сайта, ширина экрана меньше 860 px</dd>
+      <dt>Шаги</dt><dd><ol><li>Открыть сайт на телефоне.</li><li>Попробовать перейти к «Отзывам» или «Контактам».</li></ol></dd>
+      <dt>Ожидаемо</dt><dd>Кнопка меню (☰) со ссылками на разделы.</dd>
+      <dt>Фактически</dt><dd>Меню скрыто, есть только кнопка «Записаться». До контактов приходится долго листать.</dd>
+      <dt>Окружение</dt><dd>Телефон и планшет, все браузеры</dd>
+    </dl>
+    <img src="img/bug-nav.jpg" alt="Шапка сайта на телефоне без меню" loading="lazy">
+  </div>
+
+  <div class="bug mid">
+    <h3><span class="tag">Средне</span>Выбор класса автомобиля не меняет сумму</h3>
+    <dl>
+      <dt>Где</dt><dd>Калькулятор, «Класс автомобиля»</dd>
+      <dt>Шаги</dt><dd><ol><li>Выбрать «Химчистка салона».</li><li>Переключить класс с «Легковой» на «Внедорожник».</li></ol></dd>
+      <dt>Ожидаемо</dt><dd>Сумма меняется или рядом понятно написано, что класс уточнит мастер.</dd>
+      <dt>Фактически</dt><dd>Сумма остаётся «от 9 000 ₽». Пояснение есть, но мелким шрифтом ниже итога, его легко не заметить.</dd>
+      <dt>Совет</dt><dd>Добавить коэффициенты по классам (если владелец их назовёт) или подпись прямо у переключателя.</dd>
+    </dl>
+    <img src="img/bug-class.jpg" alt="Калькулятор: сумма не меняется при выборе внедорожника" loading="lazy">
+  </div>
+
+  <div class="bug">
+    <h3><span class="tag">Мелочь</span>В контактах нет кликабельного телефона и кнопок мессенджеров</h3>
+    <dl>
+      <dt>Где</dt><dd>Блок «Контакты»</dd>
+      <dt>Фактически</dt><dd>Вместо телефона заглушка. На телефоне посетитель не может позвонить или написать одним нажатием.</dd>
+      <dt>Совет</dt><dd>Ссылки tel:, wa.me и t.me, на телефоне закреплённая кнопка «Позвонить».</dd>
+    </dl>
+  </div>
+
+  <h2>Скриншоты по окружениям</h2>
+  <div class="shots">
+    <figure><img src="img/chromium-1440.jpg" alt="Chrome, компьютер" loading="lazy"><figcaption>Chrome · компьютер</figcaption></figure>
+    <figure><img src="img/firefox-1440.jpg" alt="Firefox, компьютер" loading="lazy"><figcaption>Firefox · компьютер</figcaption></figure>
+    <figure><img src="img/webkit-1440.jpg" alt="Safari, компьютер" loading="lazy"><figcaption>Safari · компьютер</figcaption></figure>
+    <figure><img src="img/chromium-768.jpg" alt="Chrome, планшет" loading="lazy"><figcaption>Chrome · планшет</figcaption></figure>
+    <figure><img src="img/firefox-768.jpg" alt="Firefox, планшет" loading="lazy"><figcaption>Firefox · планшет</figcaption></figure>
+    <figure><img src="img/webkit-768.jpg" alt="Safari, планшет" loading="lazy"><figcaption>Safari · планшет</figcaption></figure>
+    <figure><img src="img/chromium-390.jpg" alt="Chrome, телефон" loading="lazy"><figcaption>Chrome · телефон</figcaption></figure>
+    <figure><img src="img/firefox-390.jpg" alt="Firefox, телефон" loading="lazy"><figcaption>Firefox · телефон</figcaption></figure>
+    <figure><img src="img/webkit-390.jpg" alt="Safari, телефон" loading="lazy"><figcaption>Safari · телефон</figcaption></figure>
+  </div>
+
+  <footer>Пример отчёта Андрея Онищенко. Проверка ручная и автоматическая (Playwright: Chromium, Firefox, WebKit). Для реального сайта отчёт также включает регистрацию, корзину и оплату по Вашим сценариям, Edge и при необходимости видео шагов.</footer>
+</div>
+</body>
+</html>

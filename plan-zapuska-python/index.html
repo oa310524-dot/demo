@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>План запуска Python-сайта на VPS</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#16202b;--mut:#5b6672;--line:#e1e6ec;--acc:#0b6bcb;--ok:#1d8a4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"Segoe UI",Inter,Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:#16202b;color:#fff;padding:32px 0 26px}
+header h1{margin:0 0 6px;font-size:clamp(24px,4vw,32px)}
+header p{margin:0;color:#c3ccd6}
+.note{background:#eef6ff;border:1px solid #cfe3fb;border-radius:10px;padding:12px 14px;margin:20px 0;font-size:14px}
+h2{font-size:20px;margin:30px 0 10px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:16px}
+.step h3 span{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;width:24px;height:24px;text-align:center;line-height:24px;font-size:13px;margin-right:8px}
+.step ul{margin:6px 0 0;padding-left:20px}
+.check{color:var(--ok);font-weight:600}
+pre{background:#0f1720;color:#d7e3ef;border-radius:10px;padding:12px 14px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,monospace;margin:10px 0 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#eef1f5}
+.tbl{overflow-x:auto}
+footer{color:var(--mut);font-size:13px;padding:26px 0 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>План запуска Python-сайта на VPS</h1>
+  <p>Пример плана работ: Linux, Nginx, Gunicorn, systemd, SQLite, HTTPS, почта, резервные копии · Андрей Онищенко</p>
+</div></header>
+<div class="wrap">
+  <div class="note"><b>Это пример формата.</b> Так я расписываю запуск до начала работы. Под Ваш сайт план уточню по ТЗ: имя проекта, домен, почтовый сервис и место для резервных копий.</div>
+
+  <h2>Этапы и проверка</h2>
+
+  <div class="step"><h3><span>1</span>Безопасный сервер</h3>
+    <ul><li>обновления системы, отдельный пользователь для деплоя;</li><li>вход только по SSH-ключу, вход по паролю и под root отключён;</li><li>сетевой экран ufw: открыты только 22, 80, 443; fail2ban от подбора паролей.</li></ul>
+    <p class="check">Проверка: вход по паролю не проходит, сканер видит только 3 порта.</p>
+<pre>adduser deploy &amp;&amp; usermod -aG sudo deploy
+# /etc/ssh/sshd_config: PasswordAuthentication no, PermitRootLogin no
+ufw allow OpenSSH &amp;&amp; ufw allow 'Nginx Full' &amp;&amp; ufw enable
+apt install -y fail2ban</pre></div>
+
+  <div class="step"><h3><span>2</span>Приложение: Gunicorn + systemd</h3>
+    <ul><li>виртуальное окружение Python, зависимости из requirements.txt;</li><li>Gunicorn как служба systemd: сам перезапускается при сбое и после перезагрузки сервера;</li><li>секреты (ключи, пароль SMTP) в файле окружения, не в коде.</li></ul>
+    <p class="check">Проверка: после reboot сайт поднимается сам, в логах нет ошибок.</p>
+<pre># /etc/systemd/system/app.service
+[Service]
+User=deploy
+WorkingDirectory=/srv/app
+EnvironmentFile=/srv/app/.env
+ExecStart=/srv/app/venv/bin/gunicorn -w 3 -b 127.0.0.1:8000 wsgi:app
+Restart=always
+[Install]
+WantedBy=multi-user.target</pre></div>
+
+  <div class="step"><h3><span>3</span>Nginx, домен и HTTPS</h3>
+    <ul><li>Nginx перед Gunicorn, статика отдаётся напрямую;</li><li>сертификат Let's Encrypt с автопродлением (certbot timer);</li><li>закрытый стенд на время проверки: доступ по паролю (basic auth), снимаем после Вашего согласия.</li></ul>
+    <p class="check">Проверка: https без предупреждений, http перенаправляет на https, тест автопродления проходит.</p>
+<pre>certbot --nginx -d example.ru -d www.example.ru
+certbot renew --dry-run</pre></div>
+
+  <div class="step"><h3><span>4</span>Почта: коды входа и заявки</h3>
+    <ul><li>SMTP через Ваш почтовый сервис;</li><li>проверка, что письма не уходят в спам (SPF, DKIM у домена).</li></ul>
+    <p class="check">Проверка: код входа приходит за минуту, форма заявки доходит до нужного ящика.</p></div>
+
+  <div class="step"><h3><span>5</span>Проверка сайта</h3>
+    <ul><li>формы заявок, вход по коду, личные кабинеты;</li><li>разграничение доступа: пользователь не видит чужой кабинет;</li><li>телефон и компьютер, основные браузеры.</li></ul></div>
+
+  <div class="step"><h3><span>6</span>Резервные копии вне сервера</h3>
+    <ul><li>ежедневная копия базы SQLite (безопасным способом, без остановки) и загруженных файлов;</li><li>шифрование и отправка во внешнее хранилище, хранение 14 дней;</li><li>показываю восстановление из копии на тестовом каталоге.</li></ul>
+<pre>sqlite3 /srv/app/db.sqlite3 ".backup '/var/backups/db-$(date +%F).sqlite3'"
+restic -r s3:... backup /var/backups /srv/app/media   # по расписанию systemd timer</pre></div>
+
+  <div class="step"><h3><span>7</span>Мониторинг и передача</h3>
+    <ul><li>проверка доступности сайта каждые 5 минут, уведомление в Telegram или на почту;</li><li>инструкция: как обновить сайт, как откатить версию, как восстановить копию;</li><li>публикация сайта после Вашего согласия.</li></ul></div>
+
+  <h2>Что нужно от заказчика</h2>
+  <div class="tbl"><table>
+    <tr><th>Что</th><th>Зачем</th></tr>
+    <tr><td>Доступ к VPS FirstVDS (лучше добавить мой SSH-ключ)</td><td>настройка сервера; пароли в переписку не нужны</td></tr>
+    <tr><td>Сборка сайта (репозиторий или архив) и ТЗ</td><td>развернуть и проверить</td></tr>
+    <tr><td>Доступ к DNS домена</td><td>домен и HTTPS, SPF/DKIM для почты</td></tr>
+    <tr><td>Данные SMTP</td><td>коды входа и заявки</td></tr>
+    <tr><td>Место для резервных копий (S3-хранилище или другой сервер)</td><td>копии вне основного сервера</td></tr>
+  </table></div>
+
+  <footer>Пример плана Андрея Онищенко. Команды показаны для Ubuntu 24.04, под Ваш сервер будут уточнены.</footer>
+</div>
+</body>
+</html>

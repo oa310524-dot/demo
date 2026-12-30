@@ -75,6 +75,28 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-colo
 .ok{display:none;background:#e9f7ef;border:1px solid #bfe5cf;color:#1d6b40;border-radius:12px;padding:16px;font-weight:600}
 .consent{font-size:13px;color:var(--mut);font-weight:400;display:flex;gap:8px;align-items:flex-start}
 .consent input{width:auto;margin-top:3px}
+/* effects */
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.hero h1 .w>span{display:inline-block}
+.stats b{font-variant-numeric:tabular-nums}
+.stack{display:grid;gap:24px}
+.scard{position:sticky;display:grid;grid-template-columns:1.1fr 1fr;min-height:340px;border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 20px 40px rgba(20,32,43,.08);transform-origin:center top}
+.scard .t{padding:36px 38px;display:flex;flex-direction:column;justify-content:center}
+.scard .n{font-weight:800;color:var(--acc);font-size:15px;letter-spacing:1px}
+.scard h3{font-size:clamp(22px,2.6vw,30px);margin:8px 0 10px}
+.scard p{color:var(--mut);margin:0 0 16px}
+.scard .tags{display:flex;gap:8px;flex-wrap:wrap}
+.scard .tags span{background:var(--soft);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.scard img{width:100%;height:100%;object-fit:cover}
+.scard:nth-child(1){top:110px}.scard:nth-child(2){top:126px;background:#fff8f2}.scard:nth-child(3){top:142px;background:#f4f8fb}.scard:nth-child(4){top:158px;background:#f7f5ef}
+.blue{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;align-items:center}
+.bp{background:#0f2133;border-radius:22px;padding:22px}
+.bp svg{width:100%;height:auto;display:block}
+.bp path,.bp line,.bp rect,.bp polyline{fill:none;stroke:#8fc6ff;stroke-width:2;vector-effect:non-scaling-stroke}
+.bp .dim{stroke:#f6a56b;stroke-width:1.2}
+.bp text{fill:#8fc6ff;font:600 13px Manrope,sans-serif}
+.pct{font-size:46px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
+.mag{will-change:transform}
 footer{background:var(--dark);color:#aab6c1;padding:40px 0;font-size:14px}
 footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a{color:#fff}
@@ -84,6 +106,10 @@ footer a{color:#fff}
  .burger{display:block}
  .grid3,.reviews{grid-template-columns:1fr 1fr}
  .steps{grid-template-columns:1fr 1fr}
+ .scard{position:relative;top:auto!important;grid-template-columns:1fr;min-height:0}
+ .scard img{height:200px;order:-1}
+ .scard .t{padding:24px}
+ .blue{grid-template-columns:1fr;gap:28px}
  .about,.contact{grid-template-columns:1fr;gap:32px}
  .about img{height:300px}
  .proj{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
@@ -110,10 +136,10 @@ footer a{color:#fff}
 
 <div class="hero" id="top"><div class="wrap">
   <p class="kicker" style="color:#f6a56b">Construction · Renovation · Maintenance</p>
-  <h1>Reliable building and renovation for homes and businesses</h1>
+  <h1 id="h1">Reliable building and renovation for homes and businesses</h1>
   <p>From the first estimate to the final walkthrough: one team, a clear schedule and a fixed price agreed before work starts.</p>
-  <div class="cta"><a class="btn" href="#contact">Request a free estimate</a><a class="btn ghost" href="#projects">See our projects</a></div>
-  <div class="stats"><div><b>15+</b><span>years in business</span></div><div><b>350</b><span>projects completed</span></div><div><b>5 yr</b><span>workmanship warranty</span></div></div>
+  <div class="cta"><a class="btn mag" href="#contact">Request a free estimate</a><a class="btn ghost" href="#projects">See our projects</a></div>
+  <div class="stats"><div><b data-to="15" data-suf="+">15+</b><span>years in business</span></div><div><b data-to="350">350</b><span>projects completed</span></div><div><b data-to="5" data-suf=" yr">5 yr</b><span>workmanship warranty</span></div></div>
 </div></div>
 
 <section id="services"><div class="wrap">
@@ -159,11 +185,29 @@ footer a{color:#fff}
   <p class="kicker">How we work</p>
   <h2>Four simple steps</h2>
   <p class="lead">You always know what happens next and what it costs.</p>
-  <div class="steps">
-    <div class="step"><h3>Free consultation</h3><p>Call or send the form. We visit the site and listen to what you need.</p></div>
-    <div class="step"><h3>Written estimate</h3><p>Fixed price, materials list and schedule within a few days.</p></div>
-    <div class="step"><h3>Construction</h3><p>One project manager, photo updates and a clean site every day.</p></div>
-    <div class="step"><h3>Handover</h3><p>Final walkthrough, documents and warranty.</p></div>
+  <div class="stack">
+    <div class="scard"><div class="t"><span class="n">STEP 01</span><h3>Free consultation</h3><p>Call or send the form. We visit the site, measure and listen to what you need.</p><div class="tags"><span>Site visit</span><span>No obligation</span></div></div><img src="img/gostinaya.jpg" alt="Consultation" loading="lazy"></div>
+    <div class="scard"><div class="t"><span class="n">STEP 02</span><h3>Written estimate</h3><p>Fixed price, materials list and schedule within a few days.</p><div class="tags"><span>Fixed price</span><span>Clear schedule</span></div></div><img src="img/projekt.jpg" alt="Estimate and plan" loading="lazy"></div>
+    <div class="scard"><div class="t"><span class="n">STEP 03</span><h3>Construction</h3><p>One project manager, photo updates and a clean site every day.</p><div class="tags"><span>Photo reports</span><span>Insured crew</span></div></div><img src="img/zaklady.jpg" alt="Construction works" loading="lazy"></div>
+    <div class="scard"><div class="t"><span class="n">STEP 04</span><h3>Handover</h3><p>Final walkthrough, documents and a written workmanship warranty.</p><div class="tags"><span>Walkthrough</span><span>5-year warranty</span></div></div><img src="img/kuhnya.jpg" alt="Finished kitchen" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section id="plan"><div class="wrap blue">
+  <div>
+    <p class="kicker">Planning</p>
+    <h2>Every project starts on paper</h2>
+    <p class="lead" style="margin-bottom:18px">Before the first brick, you get a clear plan with dimensions, materials and a schedule. No surprises on site.</p>
+    <div class="pct" id="pct">0%</div>
+    <p style="color:var(--mut);margin:0">of the plan drawn</p>
+  </div>
+  <div class="bp" aria-hidden="true">
+    <svg viewBox="0 0 520 360">
+      <g class="g1"><polyline points="60,180 260,40 460,180"/><rect x="90" y="180" width="340" height="150"/></g>
+      <g class="g2"><rect x="130" y="220" width="70" height="60"/><rect x="320" y="220" width="70" height="60"/><rect x="230" y="240" width="60" height="90"/><line x1="165" y1="220" x2="165" y2="280"/><line x1="130" y1="250" x2="200" y2="250"/><line x1="355" y1="220" x2="355" y2="280"/><line x1="320" y1="250" x2="390" y2="250"/><rect x="340" y="90" width="34" height="60"/></g>
+      <g class="g3"><line class="dim" x1="90" y1="348" x2="430" y2="348"/><line class="dim" x1="90" y1="340" x2="90" y2="356"/><line class="dim" x1="430" y1="340" x2="430" y2="356"/><line class="dim" x1="476" y1="180" x2="476" y2="330"/><line class="dim" x1="468" y1="180" x2="484" y2="180"/><line class="dim" x1="468" y1="330" x2="484" y2="330"/></g>
+      <g class="g4"><text x="232" y="344">12.4 m</text><text x="486" y="260">4.8 m</text><text x="215" y="140">ROOF 35°</text></g>
+    </svg>
   </div>
 </div></section>
 
@@ -204,7 +248,45 @@ footer a{color:#fff}
   <div>Website by Andrei Onishchenko</div>
 </div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script>
+if(window.gsap&&window.ScrollTrigger){
+gsap.registerPlugin(ScrollTrigger);
+// split hero title into masked words (screen readers read aria-label)
+const h=document.getElementById('h1');h.setAttribute('aria-label',h.textContent);
+h.innerHTML=h.textContent.split(' ').map(w=>'<span class="w" aria-hidden="true"><span>'+w+'</span></span>').join(' ');
+const mm=gsap.matchMedia();
+mm.add({ok:"(prefers-reduced-motion: no-preference)",desk:"(min-width: 901px) and (pointer: fine)"},ctx=>{
+ const {ok,desk}=ctx.conditions;
+ if(!ok){document.getElementById('pct').textContent='100%';return;}
+ // 1. hero title reveal
+ document.fonts.ready.then(()=>gsap.from('.hero h1 .w>span',{yPercent:110,rotate:6,duration:.7,ease:'power3.out',stagger:.06}));
+ gsap.from('.hero p, .hero .cta',{y:20,autoAlpha:0,duration:.6,delay:.5,stagger:.12});
+ // 2. number counters
+ document.querySelectorAll('.stats b').forEach((el,i)=>{const to=+el.dataset.to,suf=el.dataset.suf||'',o={v:0};
+  gsap.to(o,{v:to,duration:1.8,delay:.6+i*.12,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v)+suf});});
+ // 3. section headings fade up
+ gsap.utils.toArray('section h2, section .lead').forEach(el=>gsap.from(el,{y:24,autoAlpha:0,duration:.6,scrollTrigger:{trigger:el,start:'top 85%',once:true}}));
+ gsap.from('.card, .proj figure',{y:30,autoAlpha:0,duration:.6,stagger:.08,scrollTrigger:{trigger:'#services',start:'top 70%',once:true}});
+ // 4. stacked cards: previous card shrinks and dims as the next one covers it (desktop)
+ if(desk){const cs=gsap.utils.toArray('.scard');cs.forEach((c,i)=>{if(i===cs.length-1)return;
+  gsap.to(c,{scale:.94,filter:'brightness(.93)',ease:'none',scrollTrigger:{trigger:cs[i+1],start:'top bottom',end:'top 160px',scrub:true}});});}
+ // 5. blueprint lines draw on scroll
+ const els=gsap.utils.toArray('.bp path,.bp line,.bp rect,.bp polyline');
+ els.forEach(e=>{const L=e.getTotalLength();gsap.set(e,{strokeDasharray:L,strokeDashoffset:L});});
+ gsap.set('.bp text',{autoAlpha:0});
+ const pct=document.getElementById('pct');
+ const tl=gsap.timeline({scrollTrigger:{trigger:'#plan',start:'top 75%',end:'bottom 60%',scrub:1,onUpdate:s=>pct.textContent=Math.round(s.progress*100)+'%'}});
+ ['.g1','.g2','.g3'].forEach(g=>tl.to(g+' > *',{strokeDashoffset:0,duration:1,stagger:.1,ease:'none'}));
+ tl.to('.bp text',{autoAlpha:1,stagger:.2,duration:.4});
+ // 6. magnetic main button (desktop mouse only)
+ if(desk){document.querySelectorAll('.mag').forEach(btn=>{const xT=gsap.quickTo(btn,'x',{duration:.4,ease:'power3'}),yT=gsap.quickTo(btn,'y',{duration:.4,ease:'power3'});
+  const move=e=>{const r=btn.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+   if(Math.hypot(dx,dy)<120){xT(dx*.35);yT(dy*.35);}else{xT(0);yT(0);}};
+  window.addEventListener('mousemove',move);return ()=>window.removeEventListener('mousemove',move);});}
+});
+}
 const b=document.getElementById('burger'),m=document.getElementById('menu');
 b.onclick=()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰'};
 m.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.classList.remove('open');b.textContent='☰';b.setAttribute('aria-expanded',false)});

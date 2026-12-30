@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Stavební firma: projekt, výstavba, rekonstrukce | demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f3f0;--card:#fff;--ink:#141618;--mut:#5f6368;--line:#e2dfd8;--acc:#d4682c;--dark:#1b1f23}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,-apple-system,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+.demo{background:var(--acc);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(244,243,240,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.06em}
+.logo span{color:var(--acc)}
+nav a{color:var(--mut);text-decoration:none;margin-left:18px;font-size:14px;font-weight:600}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;padding:6px 12px;font:700 13px Manrope,sans-serif;cursor:pointer;color:var(--ink)}
+.lang button.on{background:var(--ink);color:#fff}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:14px 22px;font:700 15px Manrope,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;border:2px solid #fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{color:#fff;background:linear-gradient(90deg,rgba(20,22,24,.92),rgba(20,22,24,.55)),url(img/dum.jpg) center/cover}
+.hero .wrap{padding-top:90px;padding-bottom:80px}
+.hero h1{font-size:clamp(34px,5.4vw,60px);line-height:1.05;margin:0 0 16px;max-width:780px;font-weight:800}
+.hero p{max-width:600px;color:#d9dcdf;font-size:18px;margin:0 0 26px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px;max-width:760px}
+.facts div{border-top:2px solid var(--acc);padding-top:10px}
+.facts b{display:block;font-size:24px}
+.facts span{color:#c9cdd1;font-size:14px}
+section{padding:70px 0}
+h2{font-size:clamp(28px,4vw,42px);margin:0 0 8px;font-weight:800}
+.sub{color:var(--mut);max-width:700px;margin:0 0 28px}
+.srv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.srv article{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.srv img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.srv div{padding:18px}
+.srv h3{margin:0 0 6px;font-size:20px}
+.srv p{margin:0;color:var(--mut);font-size:15px}
+.pf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pf figure{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5}
+.pf img{width:100%;height:100%;object-fit:cover;display:block}
+.pf figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:700}
+.pf figcaption span{display:block;font-weight:500;font-size:13px;color:#ddd}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+.dark{background:var(--dark);color:#fff}
+.dark .sub{color:#b9bec4}
+.calc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:#262b31;border-radius:18px;padding:22px}
+.row{margin-bottom:18px}
+.row label.t{display:block;font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:transparent;color:#fff;border:2px solid #4a525b;border-radius:10px;padding:9px 13px;font:600 14px Manrope,sans-serif;cursor:pointer}
+.chip.on{border-color:var(--acc);background:var(--acc)}
+.num{display:flex;gap:12px;align-items:center}
+.num input[type=range]{flex:1;accent-color:var(--acc)}
+.num output{min-width:80px;text-align:right;font-weight:800}
+.chk{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.sum h3{margin:0 0 10px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px dashed #4a525b;font-size:14px}
+.ln span{color:#b9bec4}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 6px;padding-top:12px;border-top:1px solid #6a737c}
+.total b{font-size:30px}
+.small{font-size:12px;color:#b9bec4;margin:6px 0 14px}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.rev .st{color:var(--acc);letter-spacing:2px}
+.rev p{color:var(--mut)}
+.team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center}
+.team img{width:100%;border-radius:16px;aspect-ratio:4/3;object-fit:cover}
+.team ul{padding-left:18px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px}
+form .full{grid-column:1/-1}
+form input:not([type=checkbox]),form textarea,form select{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 13px;font:15px Manrope,sans-serif}
+form textarea{min-height:90px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut)}
+.agree input{width:18px;height:18px;margin-top:2px;accent-color:var(--acc);flex:none}
+.tg{display:none;max-width:480px;margin-top:18px;background:#17212b;color:#f2f2f2;border-radius:14px;padding:14px 16px;font-size:14px;white-space:pre-wrap}
+footer{padding:28px 0 40px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:900px){nav{display:none}.srv,.revs,.calc,.team{grid-template-columns:minmax(0,1fr)}.pf{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="demo" data-i="demo">Demo návrh pro zakázku na Freelance.ru: firma je fiktivní, ceny orientační, fotografie volně licencované.</div>
+
+<header class="top"><div class="wrap">
+  <div class="logo">STAV<span>·</span>PLAN</div>
+  <nav><a href="#sluzby" data-i="n1">Služby</a><a href="#projekty" data-i="n2">Projekty</a><a href="#kalkulacka" data-i="n3">Kalkulačka</a><a href="#reference" data-i="n4">Reference</a><a href="#kontakt" data-i="n5">Kontakt</a></nav>
+  <div class="lang"><button type="button" class="on" data-l="cs">CZ</button><button type="button" data-l="ru">RU</button></div>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1 data-i="h1">Projektování, výstavba a rekonstrukce v České republice</h1>
+  <p data-i="lead">Od prvního náčrtu po předání klíčů. Spočítejte si orientační cenu stavby online a domluvte si nezávaznou konzultaci.</p>
+  <div class="cta"><a class="btn" href="#kalkulacka" data-i="c1">Spočítat cenu stavby</a><a class="btn ghost" href="#kontakt" data-i="c2">Nezávazná konzultace</a></div>
+  <div class="facts">
+    <div><b data-i="f1b">Na klíč</b><span data-i="f1s">projekt, povolení, stavba</span></div>
+    <div><b data-i="f2b">Pevná cena</b><span data-i="f2s">ve smlouvě před zahájením</span></div>
+    <div><b data-i="f3b">CZ · RU</b><span data-i="f3s">komunikace v obou jazycích</span></div>
+  </div>
+</div></div>
+
+<section id="sluzby"><div class="wrap">
+  <h2 data-i="s_h">Co děláme</h2>
+  <p class="sub" data-i="s_p">Tři hlavní směry, se kterými přicházejí klienti.</p>
+  <div class="srv">
+    <article><img src="img/projekt.jpg" alt="Projektová dokumentace" loading="lazy"><div><h3 data-i="s1h">Projektování</h3><p data-i="s1p">Studie, projekt pro stavební povolení a prováděcí dokumentace.</p></div></article>
+    <article><img src="img/zaklady.jpg" alt="Základy rodinného domu" loading="lazy"><div><h3 data-i="s2h">Výstavba</h3><p data-i="s2p">Rodinné domy od základů po hrubou stavbu nebo na klíč.</p></div></article>
+    <article><img src="img/rekonstrukce.jpg" alt="Rekonstrukce domu" loading="lazy"><div><h3 data-i="s3h">Rekonstrukce</h3><p data-i="s3p">Rekonstrukce domů a bytů, fasády, střechy a interiéry.</p></div></article>
+  </div>
+</div></section>
+
+<section id="projekty" style="padding-top:0"><div class="wrap">
+  <h2 data-i="p_h">Realizované projekty</h2>
+  <p class="sub" data-i="p_p">Na skutečném webu: fotografie vašich staveb, lokalita, plocha a doba výstavby. Projekty přidáváte sami v administraci.</p>
+  <div class="pf">
+    <figure><img src="img/dum.jpg" alt="Moderní rodinný dům" loading="lazy"><figcaption data-i="pf1">Moderní rodinný dům<span>příklad popisu: 160 m², 9 měsíců</span></figcaption></figure>
+    <figure><img src="img/bytovy.jpg" alt="Bytový dům" loading="lazy"><figcaption data-i="pf2">Bytový dům<span>hrubá stavba a fasáda</span></figcaption></figure>
+    <figure><img src="img/kuhnya.jpg" alt="Interiér kuchyně" loading="lazy"><figcaption data-i="pf3">Interiér na klíč<span>kuchyně a obývací pokoj</span></figcaption></figure>
+    <figure><img src="img/gostinaya.jpg" alt="Obývací pokoj" loading="lazy"><figcaption data-i="pf4">Rekonstrukce bytu<span>podlahy, omítky, elektro</span></figcaption></figure>
+  </div>
+  <p class="note" data-i="p_n">V demu jsou volně licencované fotografie pro ukázku, nejde o realizace firmy.</p>
+</div></section>
+
+<section id="kalkulacka" class="dark"><div class="wrap">
+  <h2 data-i="k_h">Kalkulačka orientační ceny</h2>
+  <p class="sub" data-i="k_p">Vyberte typ práce a plochu. Přesnou cenu stanovíme po prohlídce a podle projektu.</p>
+  <div class="calc">
+    <div class="panel">
+      <div class="row"><label class="t" data-i="k1">Typ práce</label><div class="chips" id="typ"></div></div>
+      <div class="row"><label class="t" data-i="k2">Užitná plocha</label><div class="num"><input type="range" id="plocha" min="40" max="400" step="5" value="140"><output id="plochaOut">140 m²</output></div></div>
+      <div class="row"><label class="t" data-i="k3">Standard</label><div class="chips" id="std"></div></div>
+      <div class="row" id="optsRow"><label class="t" data-i="k4">Doplňky</label>
+        <label class="chk"><input type="checkbox" id="o1"> <span data-i="o1">Projektová dokumentace</span></label>
+        <label class="chk"><input type="checkbox" id="o2"> <span data-i="o2">Podsklepení (+15 %)</span></label>
+        <label class="chk"><input type="checkbox" id="o3"> <span data-i="o3">Inženýrské sítě a přípojky</span></label>
+      </div>
+    </div>
+    <aside class="panel sum">
+      <h3 data-i="k5">Váš odhad</h3>
+      <div id="lines"></div>
+      <div class="total"><span data-i="k6">Celkem orientačně</span><b id="total">0 Kč</b></div>
+      <p class="small" data-i="k7">Ceny v demu jsou orientační a slouží jen pro ukázku. Na skutečném webu je nastavíte podle svého ceníku.</p>
+      <a class="btn" id="toForm" href="#kontakt" data-i="k8">Poslat odhad a domluvit konzultaci</a>
+    </aside>
+  </div>
+</div></section>
+
+<section id="reference"><div class="wrap">
+  <h2 data-i="r_h">Reference klientů</h2>
+  <p class="sub" data-i="r_p">Zde budou skutečné reference vašich klientů. V demu je jen rozvržení bloku, žádné vymyšlené recenze.</p>
+  <div class="revs">
+    <div class="rev"><div class="st">★★★★★</div><p data-i="r1">Místo pro referenci klienta: termíny, kvalita, komunikace se stavbyvedoucím.</p><b data-i="rn">Jméno klienta</b></div>
+    <div class="rev"><div class="st">★★★★★</div><p data-i="r2">Místo pro druhou referenci, nejlépe s fotografiemi stavby.</p><b data-i="rn">Jméno klienta</b></div>
+    <div class="rev"><div class="st">★★★★★</div><p data-i="r3">Místo pro třetí referenci. Reference přidáváte sami v administraci.</p><b data-i="rn">Jméno klienta</b></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap team">
+  <img src="img/bytovy.jpg" alt="Stavba" loading="lazy">
+  <div>
+    <h2 data-i="t_h">O firmě a týmu</h2>
+    <p class="sub" data-i="t_p">Zde bude váš příběh: kolik let stavíte, kolik objektů jste předali a kdo je ve vašem týmu.</p>
+    <ul>
+      <li data-i="t1">Hlavní projektant a autorizovaný inženýr</li>
+      <li data-i="t2">Stavbyvedoucí s vlastními partami</li>
+      <li data-i="t3">Rozpočtář: pevná cena ve smlouvě</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="kontakt" style="padding-top:0"><div class="wrap">
+  <h2 data-i="f_h">Nezávazná konzultace</h2>
+  <p class="sub" data-i="f_p">Poptávka i s vaším odhadem přijde firmě do Telegramu nebo e-mailu. V demu se nic neodesílá, níže je jen ukázka zprávy.</p>
+  <form id="req" novalidate>
+    <input name="name" data-ph="ph1" placeholder="Jméno" autocomplete="off">
+    <input name="phone" data-ph="ph2" placeholder="Telefon" inputmode="tel" autocomplete="off">
+    <input class="full" name="mesto" data-ph="ph3" placeholder="Lokalita stavby" autocomplete="off">
+    <textarea class="full" name="msg" id="msg" data-ph="ph4" placeholder="Co plánujete stavět nebo rekonstruovat?"></textarea>
+    <label class="agree full"><input type="checkbox" id="agree"> <span data-i="ag">Souhlasím se zpracováním osobních údajů pro odpověď na poptávku (na skutečném webu zde bude odkaz na zásady GDPR).</span></label>
+    <div class="full"><button class="btn" id="send" type="submit" disabled data-i="sb">Odeslat poptávku</button></div>
+  </form>
+  <div class="tg" id="tg"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <p data-i="ft">Demo návrh Andreje Onishchenka pro zakázku č. 19022 na Freelance.ru. Firma STAV·PLAN je fiktivní, ceny jsou orientační. Fotografie (Flickr): seier+seier, RBerteig, Paintzen, Wonderlane (CC BY 2.0); sludgegulper (CC BY-SA 2.0).</p>
+</div></footer>
+
+<script>
+const RU = {
+ demo:"Демо-набросок для задания на Freelance.ru: компания вымышленная, цены ориентировочные, фото свободные.",
+ n1:"Услуги",n2:"Проекты",n3:"Калькулятор",n4:"Отзывы",n5:"Контакты",
+ h1:"Проектирование, строительство и реконструкция в Чехии",
+ lead:"От первого эскиза до передачи ключей. Рассчитайте ориентировочную стоимость стройки онлайн и запишитесь на бесплатную консультацию.",
+ c1:"Рассчитать стоимость",c2:"Бесплатная консультация",
+ f1b:"Под ключ",f1s:"проект, разрешение, стройка",f2b:"Фиксированная цена",f2s:"в договоре до начала работ",f3b:"CZ · RU",f3s:"общение на двух языках",
+ s_h:"Что мы делаем",s_p:"Три главных направления, с которыми к нам приходят клиенты.",
+ s1h:"Проектирование",s1p:"Эскиз, проект для разрешения на строительство и рабочая документация.",
+ s2h:"Строительство",s2p:"Частные дома: от фундамента до коробки или под ключ.",
+ s3h:"Реконструкция",s3p:"Реконструкция домов и квартир, фасады, крыши и интерьеры.",
+ p_h:"Реализованные проекты",p_p:"В настоящем сайте: фото Ваших объектов, район, площадь и срок строительства. Проекты добавляете сами в панели управления.",
+ pf1:"Современный частный дом<span>пример подписи: 160 м², 9 месяцев</span>",pf2:"Многоквартирный дом<span>коробка и фасад</span>",pf3:"Интерьер под ключ<span>кухня и гостиная</span>",pf4:"Реконструкция квартиры<span>полы, штукатурка, электрика</span>",
+ p_n:"В демо стоят свободные фото для примера, это не объекты компании.",
+ k_h:"Калькулятор ориентировочной стоимости",k_p:"Выберите тип работ и площадь. Точную цену назовём после осмотра и по проекту.",
+ k1:"Тип работ",k2:"Полезная площадь",k3:"Уровень отделки",k4:"Дополнительно",
+ o1:"Проектная документация",o2:"Подвал (+15 %)",o3:"Инженерные сети и подключения",
+ k5:"Ваш расчёт",k6:"Итого ориентировочно",k7:"Цены в демо ориентировочные и только для примера. В настоящем сайте укажете свои.",k8:"Отправить расчёт и записаться на консультацию",
+ r_h:"Отзывы клиентов",r_p:"Здесь будут настоящие отзывы Ваших клиентов. В демо только макет блока, без выдуманных отзывов.",
+ r1:"Место для отзыва клиента: сроки, качество, общение с прорабом.",r2:"Место для второго отзыва, лучше с фото объекта.",r3:"Место для третьего отзыва. Отзывы добавляете сами в панели.",rn:"Имя клиента",
+ t_h:"О компании и команде",t_p:"Здесь будет Ваша история: сколько лет строите, сколько объектов сдали и кто в команде.",
+ t1:"Главный проектировщик и авторизованный инженер",t2:"Прораб со своими бригадами",t3:"Сметчик: фиксированная цена в договоре",
+ f_h:"Бесплатная консультация",f_p:"Заявка вместе с расчётом приходит компании в Telegram или на почту. В демо ничего не отправляется, ниже пример сообщения.",
+ ph1:"Имя",ph2:"Телефон",ph3:"Где будет стройка",ph4:"Что планируете построить или реконструировать?",
+ ag:"Согласен на обработку персональных данных для ответа на заявку (в настоящем сайте здесь будет ссылка на политику GDPR).",sb:"Отправить заявку",
+ ft:"Демо-набросок Андрея Онищенко для задания №19022 на Freelance.ru. Компания STAV·PLAN вымышленная, цены ориентировочные. Фото (Flickr): seier+seier, RBerteig, Paintzen, Wonderlane (CC BY 2.0); sludgegulper (CC BY-SA 2.0)."
+};
+const CS = {};
+document.querySelectorAll('[data-i]').forEach(e=>CS[e.dataset.i]=e.innerHTML);
+document.querySelectorAll('[data-ph]').forEach(e=>CS[e.dataset.ph]=e.placeholder);
+let L = 'cs';
+const TYP = {cs:[["Novostavba na klíč",38000],["Hrubá stavba",19000],["Rekonstrukce domu",14000],["Rekonstrukce bytu",11000]],ru:[["Новый дом под ключ",38000],["Коробка дома",19000],["Реконструкция дома",14000],["Реконструкция квартиры",11000]]};
+const STD = {cs:[["Základní",0.9],["Standard",1],["Nadstandard",1.25]],ru:[["Базовый",0.9],["Стандарт",1],["Премиум",1.25]]};
+const st = {t:0,s:1,a:140};
+const $ = id=>document.getElementById(id);
+const fmt = n=>String(Math.round(n/1000)*1000).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kč';
+function chips(id,arr,key){$(id).innerHTML=arr[L].map((x,i)=>`<button type="button" class="chip${st[key]===i?' on':''}" data-i2="${i}">${x[0]}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('.chip');if(!b)return;st[key]=+b.dataset.i2;chips(id,arr,key);calc();};}
+function calc(){
+  const [tn,tp]=TYP[L][st.t], [sn,sk]=STD[L][st.s];
+  let base=st.a*tp*sk; const rows=[[`${tn}, ${st.a} m² × ${(tp*sk).toLocaleString('cs-CZ').replace(/ /g,' ')} Kč`,base]];
+  if($('o2').checked&&st.t<2){const v=base*0.15;rows.push([L==='cs'?'Podsklepení +15 %':'Подвал +15 %',v]);base+=v;}
+  if($('o1').checked){const v=Math.max(90000,st.a*1200);rows.push([L==='cs'?'Projektová dokumentace':'Проектная документация',v]);base+=v;}
+  if($('o3').checked){rows.push([L==='cs'?'Inženýrské sítě':'Инженерные сети',250000]);base+=250000;}
+  $('lines').innerHTML=rows.map(r=>`<div class="ln"><span>${r[0]}</span><b>${fmt(r[1])}</b></div>`).join('');
+  $('total').textContent=fmt(base); st.sum=rows.map(r=>r[0]).join('; '); st.total=base;
+}
+function setLang(l){L=l;document.documentElement.lang=l;const D=l==='ru'?RU:CS;
+  document.querySelectorAll('[data-i]').forEach(e=>{if(D[e.dataset.i]!==undefined)e.innerHTML=D[e.dataset.i]});
+  document.querySelectorAll('[data-ph]').forEach(e=>{if(D[e.dataset.ph]!==undefined)e.placeholder=D[e.dataset.ph]});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  chips('typ',TYP,'t');chips('std',STD,'s');calc();}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+$('plocha').oninput=e=>{st.a=+e.target.value;$('plochaOut').textContent=st.a+' m²';calc();};
+['o1','o2','o3'].forEach(i=>$(i).onchange=calc);
+$('toForm').onclick=()=>{$('msg').value=(L==='cs'?'Odhad: ':'Расчёт: ')+st.sum+' = '+fmt(st.total);};
+$('agree').onchange=e=>$('send').disabled=!e.target.checked;
+$('req').onsubmit=e=>{e.preventDefault();const f=e.target,v=n=>(f[n].value||'').trim()||'—';
+  $('tg').textContent=(L==='cs'?'🏗 Nová poptávka z webu\nJméno: ':'🏗 Новая заявка с сайта\nИмя: ')+v('name')+(L==='cs'?'\nTelefon: ':'\nТелефон: ')+v('phone')+(L==='cs'?'\nLokalita: ':'\nГде: ')+v('mesto')+(L==='cs'?'\nOdhad: ':'\nРасчёт: ')+fmt(st.total)+'\n'+v('msg')+(L==='cs'?'\nJazyk klienta: čeština':'\nЯзык клиента: русский');
+  $('tg').style.display='block';$('tg').scrollIntoView({behavior:'smooth',block:'center'});};
+setLang('cs');
+</script>
+</body>
+</html>
